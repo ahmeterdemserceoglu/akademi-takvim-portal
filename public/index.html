@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="bpdies — Windows, Android ve iOS için güvenli, hızlı ve reklamsız bağlantı istemcisi ile yardımcı uygulamalar." />
+  <meta property="og:title" content="bpdies İndir — Windows, Android ve iOS" />
+  <meta property="og:description" content="Windows, Android, iOS kurulumları ve bpdies yardımcı uygulamalarını doğrudan indirin." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/ios-icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="/ios-icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/ios-icon-180.png" />
+  <title>bpdies İndir — Windows, Android ve iOS</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --surface-hover: #f1f3f4;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --ink: #111827;
+      --ink-soft: #4b5563;
+      --ink-muted: #6b7280;
+      --pill-bg: #111827;
+      --pill-hover: #27272a;
+      --pill-text: #ffffff;
+      --blue: #2563eb;
+      --emerald: #059669;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Google Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, system-ui, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    /* Subtle Antigravity-style drifting color wash at top */
+    .hero-canvas {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-canvas::before {
+      content: "";
+      position: absolute;
+      top: -140px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 960px;
+      height: 440px;
+      background:
+        radial-gradient(ellipse 40% 55% at 32% 45%, rgba(59, 130, 246, 0.11), transparent 72%),
+        radial-gradient(ellipse 38% 50% at 68% 40%, rgba(16, 185, 129, 0.1), transparent 72%),
+        radial-gradient(ellipse 35% 45% at 50% 60%, rgba(168, 85, 247, 0.07), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Clean White Header */
+    .header-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.75);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+    }
+
+    .pill-btn:active { transform: scale(0.985); }
+
+    .pill-dark {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+    }
+
+    .pill-dark:hover {
+      background: var(--pill-hover);
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.14);
+    }
+
+    .pill-light {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .pill-light:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .pill-lg {
+      padding: 14px 28px;
+      font-size: 15px;
+    }
+
+    .pill-sm {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    /* Broadcast Banner */
+    .broadcast {
+      margin-top: 20px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .broadcast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue);
+      flex-shrink: 0;
+    }
+
+    /* Airy Antigravity Hero */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .version-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 24px;
+    }
+
+    .version-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(38px, 6.2vw, 66px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      max-width: 15ch;
+    }
+
+    .hero-sub {
+      margin: 20px 0 0;
+      font-size: clamp(16px, 1.8vw, 19px);
+      color: var(--ink-soft);
+      max-width: 48ch;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-meta {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Platform Download Section (Antigravity clean cards) */
+    .section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 6px 0 0;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    .plat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .plat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transition: background 0.16s, border-color 0.16s, transform 0.16s, box-shadow 0.16s;
+    }
+
+    .plat-card:hover {
+      background: #ffffff;
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(17, 24, 39, 0.06);
+    }
+
+    .plat-card.is-current {
+      background: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 0 16px 40px rgba(17, 24, 39, 0.07);
+    }
+
+    .plat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+
+    .plat-card.is-current .plat-icon {
+      background: var(--surface);
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-current {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .plat-card h3 {
+      margin: 18px 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .plat-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .plat-file {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      word-break: break-all;
+    }
+
+    .plat-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plat-actions .pill-btn { width: 100%; }
+
+    .plat-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ghost-link {
+      background: transparent;
+      border: 0;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .ghost-link:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    .qr-drawer {
+      margin-top: 8px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .qr-drawer img {
+      width: 154px;
+      height: 154px;
+      display: inline-block;
+      border-radius: 8px;
+    }
+
+    .qr-drawer p {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Release Notes Strip */
+    .notes-strip {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .notes-strip strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    /* Companion Apps Store */
+    .store-surface {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-top: 32px;
+      padding: 56px 0;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .filter-pill[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .app-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s;
+    }
+
+    .app-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.05);
+    }
+
+    .app-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      object-fit: cover;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+    }
+
+    .app-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .app-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .app-plat {
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    .app-meta {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .apps-empty {
+      grid-column: 1 / -1;
+      padding: 36px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      background: #ffffff;
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    /* Minimal Quiet Footer */
+    .footer {
+      padding: 36px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    /* Maintenance Overlay (Premium Antigravity Light Style) */
+    .maint-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background:
+        radial-gradient(ellipse 55% 40% at 28% 12%, rgba(245, 158, 11, 0.12), transparent 70%),
+        radial-gradient(ellipse 50% 45% at 75% 85%, rgba(59, 130, 246, 0.10), transparent 70%),
+        #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow-y: auto;
+    }
+    .maint-card {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(17, 24, 39, 0.09);
+    }
+    .maint-bar { position: relative; height: 4px; background: var(--surface); overflow: hidden; }
+    .maint-bar::after {
+      content: ""; position: absolute; inset: 0; width: 40%;
+      background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+      animation: maintScan 2.8s ease-in-out infinite;
+    }
+    .maint-inner { padding: 30px 32px 34px; }
+    .maint-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .maint-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--ink); }
+    .maint-brand-box { width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: #fff; display: grid; place-items: center; }
+    .maint-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+      border-radius: var(--radius-pill); background: #fffbeb; border: 1px solid #fde68a;
+      color: #b45309; font-size: 12px; font-weight: 600;
+    }
+    .maint-dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; }
+    .maint-scene {
+      margin: 0 auto 20px; max-width: 300px; height: 176px;
+      border-radius: 18px; border: 1px solid var(--border); background: var(--surface);
+      display: flex; align-items: center; justify-content: center; padding: 8px;
+    }
+    .maint-card h2 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+    .maint-card p { margin: 10px auto 0; max-width: 38ch; font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; }
+    .maint-eta {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 14px;
+      padding: 6px 14px; border-radius: var(--radius-pill);
+      background: #fffbeb; border: 1px solid #fde68a; font-size: 12.5px; font-weight: 600; color: #b45309;
+    }
+    .maint-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; text-align: left; }
+    .maint-stat { padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+    .maint-stat-k { font-size: 11px; color: var(--ink-muted); font-weight: 500; }
+    .maint-stat-v { margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    @keyframes maintSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes maintSpinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes maintBob { 0%,100% { transform: rotate(-10deg); } 50% { transform: rotate(12deg) translateY(-3px); } }
+    @keyframes maintScan { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+    .maint-gear { transform-origin: 224px 62px; animation: maintSpin 12s linear infinite; }
+    .maint-gear2 { transform-origin: 248px 86px; animation: maintSpinRev 8s linear infinite; }
+    .maint-wrench { transform-origin: 158px 128px; animation: maintBob 2.2s ease-in-out infinite; }
+
+    @media (max-width: 960px) {
+      .plat-grid { grid-template-columns: 1fr; }
+      .apps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .nav-center { display: none; }
+      .hero { padding: 56px 0 40px; }
+      .apps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="maint-overlay hidden" id="maint-overlay" role="dialog" aria-modal="true" aria-label="Bakım Modu">
+    <div class="maint-card">
+      <div class="maint-bar"></div>
+      <div class="maint-inner">
+        <div class="maint-top">
+          <div class="maint-brand">
+            <span class="maint-brand-box" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span>bpdies</span>
+          </div>
+          <div class="maint-chip"><span class="maint-dot"></span><span>Planlı Bakım</span></div>
+        </div>
+        <div class="maint-scene">
+          <svg viewBox="0 0 280 185" width="276" height="162" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="140" cy="164" rx="112" ry="9" fill="#111827" opacity="0.10"/>
+            <rect x="26" y="38" width="66" height="122" rx="10" fill="#111827" stroke="#374151" stroke-width="1.5"/>
+            <rect x="34" y="50" width="50" height="22" rx="4" fill="#1f2937"/>
+            <circle cx="42" cy="61" r="2.8" fill="#10b981"/><circle cx="50" cy="61" r="2.8" fill="#f59e0b"/>
+            <rect x="60" y="58" width="18" height="2.5" rx="1.2" fill="#6b7280"/><rect x="60" y="63" width="12" height="2.5" rx="1.2" fill="#4b5563"/>
+            <rect x="34" y="80" width="50" height="22" rx="4" fill="#1f2937"/>
+            <circle cx="42" cy="91" r="2.8" fill="#3b82f6"/><circle cx="50" cy="91" r="2.8" fill="#10b981"/>
+            <rect x="60" y="88" width="18" height="2.5" rx="1.2" fill="#6b7280"/>
+            <rect x="34" y="110" width="50" height="22" rx="4" fill="#1f2937" stroke="#f59e0b" stroke-opacity="0.5"/>
+            <circle cx="42" cy="121" r="2.8" fill="#f59e0b"/><rect x="52" y="119" width="26" height="4" rx="2" fill="#374151"/><rect x="52" y="119" width="14" height="4" rx="2" fill="#f59e0b"/>
+            <path d="M92 121C104 121 104 134 114 134" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>
+            <g class="maint-gear"><circle cx="224" cy="62" r="19" stroke="#f59e0b" stroke-width="4.5" stroke-dasharray="6.5 4.2"/><circle cx="224" cy="62" r="9" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/><circle cx="224" cy="62" r="3" fill="#f59e0b"/></g>
+            <g class="maint-gear2"><circle cx="248" cy="86" r="12" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="4.5 3.2"/><circle cx="248" cy="86" r="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/></g>
+            <rect x="194" y="114" width="62" height="34" rx="8" fill="#111827"/>
+            <circle cx="204" cy="124" r="2.2" fill="#f59e0b"/><rect x="210" y="122" width="34" height="3.5" rx="1.7" fill="#9ca3af"/><rect x="204" y="132" width="24" height="3" rx="1.5" fill="#10b981"/>
+            <path d="M108 158C108 128 122 114 146 114C170 114 184 128 184 158V162H108V158Z" fill="#f59e0b"/>
+            <rect x="123" y="118" width="6.5" height="44" rx="2" fill="#fef3c7"/><rect x="162.5" y="118" width="6.5" height="44" rx="2" fill="#fef3c7"/>
+            <path d="M135 114L146 132L157 114H135Z" fill="#111827"/>
+            <circle cx="146" cy="87" r="21" fill="#fde6c4"/>
+            <rect x="122" y="81" width="6" height="14" rx="3" fill="#374151"/><rect x="164" y="81" width="6" height="14" rx="3" fill="#374151"/>
+            <circle cx="139" cy="87" r="2.3" fill="#111827"/><circle cx="153" cy="87" r="2.3" fill="#111827"/>
+            <path d="M140 95C143 98 149 98 152 95" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M122 79C122 63 132.5 53 146 53C159.5 53 170 63 170 79H122Z" fill="#f59e0b"/>
+            <rect x="142" y="52" width="8" height="24" rx="3" fill="#fef08a" opacity="0.8"/>
+            <rect x="116" y="76" width="60" height="6.5" rx="3.2" fill="#d97706"/>
+            <g class="maint-wrench"><path d="M174 132L194 112" stroke="#6b7280" stroke-width="6.5" stroke-linecap="round"/><circle cx="197" cy="109" r="8.5" stroke="#6b7280" stroke-width="4" fill="#ffffff"/><circle cx="172" cy="134" r="7.5" fill="#fde6c4"/></g>
+            <circle cx="114" cy="134" r="7" fill="#fde6c4"/>
+          </svg>
+        </div>
+        <h2>Sistem Bakımda</h2>
+        <p id="maint-msg">Altyapımız güncelleniyor, kısa süre içinde daha hızlı şekilde geri döneceğiz.</p>
+        <div class="maint-eta hidden" id="maint-eta"></div>
+        <div class="maint-grid">
+          <div class="maint-stat"><div class="maint-stat-k">Sunucular</div><div class="maint-stat-v">Güncelleniyor</div></div>
+          <div class="maint-stat"><div class="maint-stat-k">Tüneller</div><div class="maint-stat-v">Duraklatıldı</div></div>
+          <div class="maint-stat"><div class="maint-stat-k">Hesabınız</div><div class="maint-stat-v">Güvende</div></div>
+        </div>
+        <div style="margin-top:22px;">
+          <button type="button" class="pill-btn pill-dark" style="width:100%;" onclick="location.reload()">Durumu Kontrol Et</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-bar">
+    <div class="wrap">
+      <header class="nav">
+        <a class="brand" href="/">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <span>bpdies</span>
+        </a>
+
+        <nav class="nav-center" aria-label="Ana menü">
+          <a class="nav-link" href="#platformlar">Platformlar</a>
+          <a class="nav-link" href="#uygulamalar">Uygulama Merkezi</a>
+          <a class="nav-link" href="/ios">iOS Kurulumu</a>
+        </nav>
+
+        <a class="pill-btn pill-dark pill-sm" id="nav-cta" href="#platformlar">İndir</a>
+      </header>
+    </div>
+  </div>
+
+  <div class="hero-canvas">
+    <div class="wrap">
+      <div class="broadcast hidden" id="broadcast-box" role="status" aria-live="polite">
+        <span class="broadcast-dot" aria-hidden="true"></span>
+        <span id="broadcast-text"></span>
+      </div>
+
+      <section class="hero">
+        <div class="version-chip">
+          <span class="version-dot" aria-hidden="true"></span>
+          <span id="hero-version">Güncel sürüm yükleniyor...</span>
+        </div>
+
+        <h1>bpdies’i indirin.</h1>
+        <p class="hero-sub">
+          Windows, Android ve iOS için hızlı, sade ve reklamsız bağlantı istemcisi.
+        </p>
+
+        <div class="hero-actions">
+          <a class="pill-btn pill-dark pill-lg" id="hero-cta" href="/public/updates/download/desktop">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="hero-cta-label">Windows için İndir</span>
+          </a>
+          <a class="pill-btn pill-light pill-lg" href="#uygulamalar">Uygulama Merkezi</a>
+        </div>
+
+        <div class="hero-meta" id="hero-meta">Doğrulanmış kurulum paketi • Ücretsiz güncelleme</div>
+      </section>
+    </div>
+  </div>
+
+  <main>
+    <section class="section" id="platformlar">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Platform seçin</h2>
+            <p class="section-sub">Kullandığınız cihaz için güncel kurulum paketini doğrudan indirin.</p>
+          </div>
+        </div>
+
+        <div class="plat-grid">
+          <!-- Windows -->
+          <article class="plat-card" id="card-windows">
+            <div>
+              <div class="plat-head">
+                <div class="plat-icon" aria-hidden="true">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 5.5L10.5 4.4V11.6H3V5.5ZM11.5 4.25L21 3V11.6H11.5V4.25ZM3 12.6H10.5V19.75L3 18.65V12.6ZM11.5 12.6H21V21L11.5 19.85V12.6Z"/>
+                  </svg>
+                </div>
+                <div class="tag-row">
+                  <span class="tag tag-current hidden" id="rec-windows">Bu Cihaz</span>
+                  <span class="tag" id="win-size">— MB</span>
+                </div>
+              </div>
+              <h3>Windows</h3>
+              <p>64-bit kurulum paketi. Sistem geneli TUN modu, Oyun Modu ve otomatik güncelleme destekli.</p>
+              <div class="plat-file" id="win-file">bpdies_x64-setup.exe</div>
+            </div>
+
+            <div class="plat-actions">
+              <a class="pill-btn pill-dark" id="win-btn" href="/public/updates/download/desktop">Windows için İndir (.exe)</a>
+              <div class="plat-foot">
+                <span id="win-ver">v—</span>
+                <button type="button" class="ghost-link hidden" id="win-copy">Özet kopyala</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Android -->
+          <article class="plat-card" id="card-android">
+            <div>
+              <div class="plat-head">
+                <div class="plat-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="5" y="2" width="14" height="20" rx="2.5"/>
+                    <line x1="12" y1="18" x2="12.01" y2="18"/>
+                  </svg>
+                </div>
+                <div class="tag-row">
+                  <span class="tag tag-current hidden" id="rec-android">Bu Cihaz</span>
+                  <span class="tag" id="and-size">— MB</span>
+                </div>
+              </div>
+              <h3>Android</h3>
+              <p>ARM64 imzalı APK. Pil optimizasyonu koruması, QR davet okuma ve uygulama içi güncelleme.</p>
+              <div class="plat-file" id="and-file">bpdies.apk</div>
+            </div>
+
+            <div class="plat-actions">
+              <a class="pill-btn pill-dark" id="and-btn" href="/public/updates/download/android">Android APK İndir</a>
+              <button type="button" class="pill-btn pill-light pill-sm" id="and-qr-btn">Telefona QR ile Aktar</button>
+              <div class="qr-drawer hidden" id="and-qr-box">
+                <img id="and-qr-img" alt="Android APK QR kodu" />
+                <p>Telefon kamerasıyla okutup APK dosyasını doğrudan indirin</p>
+              </div>
+              <div class="plat-foot">
+                <span id="and-ver">v—</span>
+                <button type="button" class="ghost-link hidden" id="and-copy">Özet kopyala</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- iOS -->
+          <article class="plat-card" id="card-ios">
+            <div>
+              <div class="plat-head">
+                <div class="plat-icon" aria-hidden="true">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.59.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3"/>
+                  </svg>
+                </div>
+                <div class="tag-row">
+                  <span class="tag tag-current hidden" id="rec-ios">Bu Cihaz</span>
+                  <span class="tag">Safari</span>
+                </div>
+              </div>
+              <h3>iOS &amp; iPadOS</h3>
+              <p>Happ, Streisand ve sing-box ile tek dokunuşta abonelik aktarımı için özel kurulum sayfası.</p>
+              <div class="plat-file">/ios • Anında abonelik</div>
+            </div>
+
+            <div class="plat-actions">
+              <a class="pill-btn pill-dark" href="/ios">iOS Kurulumunu Aç</a>
+              <button type="button" class="pill-btn pill-light pill-sm" id="ios-qr-btn">iPhone / iPad QR Göster</button>
+              <div class="qr-drawer hidden" id="ios-qr-box">
+                <img id="ios-qr-img" alt="iOS kurulum QR kodu" />
+                <p>iPhone veya iPad kamerasıyla okutup Safari'de açın</p>
+              </div>
+              <div class="plat-foot">
+                <span>Happ • Streisand</span>
+                <button type="button" class="ghost-link" id="ios-copy">Linki kopyala</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="notes-strip hidden" id="notes-bar">
+          <div>
+            <strong id="notes-title">Son Sürüm Notları</strong>
+            <span id="notes-text"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="store-surface" id="uygulamalar">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Uygulama Merkezi</h2>
+            <p class="section-sub">Doğrudan çalışan yardımcı medya, müzik ve sosyal uygulamalar.</p>
+          </div>
+          <div class="filters" id="app-filters" role="group" aria-label="Kategori filtresi"></div>
+        </div>
+
+        <div class="apps-grid" id="apps-grid" aria-live="polite">
+          <div class="apps-empty">Uygulamalar yükleniyor...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer class="footer">
+      <span>bpdies</span>
+      <div class="footer-links">
+        <a href="#platformlar">Platformlar</a>
+        <a href="#uygulamalar">Uygulama Merkezi</a>
+        <a href="/ios">iOS Kurulumu</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const REMOTE_ORIGIN = "https://kampus-gate.pages.dev";
+      const isLocal =
+        location.hostname === "127.0.0.1" ||
+        location.hostname === "localhost" ||
+        location.protocol === "file:";
+      const API = isLocal ? REMOTE_ORIGIN : "";
+
+      const $ = (id) => document.getElementById(id);
+      const state = {
+        desktop: { version: "—", sizeBytes: 0, fileName: "bpdies_x64-setup.exe", sha256: "", notes: "", downloadUrl: API + "/public/updates/download/desktop" },
+        android: { version: "—", versionCode: 0, sizeBytes: 0, fileName: "bpdies.apk", sha256: "", notes: "", downloadUrl: API + "/public/updates/download/android" },
+        apps: [],
+        category: "Tümü"
+      };
+
+      function fmtBytes(b) {
+        if (!b || b <= 0) return "—";
+        const mb = b / (1024 * 1024);
+        return (mb >= 10 ? mb.toFixed(1) : mb.toFixed(2)) + " MB";
+      }
+
+      function detectOS() {
+        const ua = navigator.userAgent || "";
+        if (/Android/i.test(ua)) return "android";
+        if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+        return "windows";
+      }
+
+      function markCurrent() {
+        const os = detectOS();
+        const card = $("card-" + os);
+        const badge = $("rec-" + os);
+        if (card) card.classList.add("is-current");
+        if (badge) badge.classList.remove("hidden");
+      }
+
+      function updateHero() {
+        const os = detectOS();
+        if (os === "android") {
+          $("hero-cta").href = state.android.downloadUrl;
+          $("nav-cta").href = state.android.downloadUrl;
+          $("hero-cta-label").textContent = "Android için İndir";
+          $("hero-meta").textContent = "v" + state.android.version + " • " + fmtBytes(state.android.sizeBytes) + " • ARM64";
+        } else if (os === "ios") {
+          $("hero-cta").href = "/ios";
+          $("nav-cta").href = "/ios";
+          $("hero-cta-label").textContent = "iOS Kurulumunu Aç";
+          $("hero-meta").textContent = "Happ • Streisand • sing-box";
+        } else {
+          $("hero-cta").href = state.desktop.downloadUrl;
+          $("nav-cta").href = state.desktop.downloadUrl;
+          $("hero-cta-label").textContent = "Windows için İndir";
+          $("hero-meta").textContent = "v" + state.desktop.version + " • " + fmtBytes(state.desktop.sizeBytes) + " • Windows 64-bit";
+        }
+      }
+
+      function renderApps() {
+        const grid = $("apps-grid");
+        const filters = $("app-filters");
+        const cats = ["Tümü"];
+        for (const a of state.apps) {
+          if (a.category && !cats.includes(a.category)) cats.push(a.category);
+        }
+
+        filters.innerHTML = "";
+        cats.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-pill";
+          btn.textContent = cat;
+          btn.setAttribute("aria-pressed", state.category === cat ? "true" : "false");
+          btn.addEventListener("click", () => {
+            state.category = cat;
+            renderApps();
+          });
+          filters.appendChild(btn);
+        });
+
+        const visible = state.category === "Tümü" ? state.apps : state.apps.filter((a) => a.category === state.category);
+        if (!visible.length) {
+          grid.innerHTML = '<div class="apps-empty">Bu kategoride uygulama bulunmuyor.</div>';
+          return;
+        }
+
+        grid.innerHTML = "";
+        visible.forEach((app) => {
+          const card = document.createElement("article");
+          card.className = "app-card";
+          const iconSrc = app.iconPath ? API + app.iconPath : "";
+          const dlHref = app.downloadPath ? API + app.downloadPath : (API + "/public/updates/apps/download/" + encodeURIComponent(app.id));
+          const isWin = app.platform === "windows";
+          const isAnd = app.platform === "android";
+
+          const topWrap = document.createElement("div");
+          topWrap.style.display = "flex";
+          topWrap.style.flexDirection = "column";
+          topWrap.style.gap = "12px";
+
+          const top = document.createElement("div");
+          top.className = "app-top";
+          if (iconSrc) {
+            const img = document.createElement("img");
+            img.className = "app-icon";
+            img.src = iconSrc;
+            img.alt = app.name || "";
+            img.loading = "lazy";
+            top.appendChild(img);
+          } else {
+            const em = document.createElement("div");
+            em.className = "app-icon";
+            em.textContent = app.iconEmoji || "📦";
+            top.appendChild(em);
+          }
+
+          const head = document.createElement("div");
+          const row = document.createElement("div");
+          row.className = "app-title-row";
+          const h3 = document.createElement("h3");
+          h3.className = "app-name";
+          h3.textContent = app.name || app.id;
+          row.appendChild(h3);
+
+          const plat = document.createElement("span");
+          plat.className = "app-plat";
+          plat.textContent = isWin ? "Windows" : isAnd ? "Android" : "Tümü";
+          row.appendChild(plat);
+
+          const meta = document.createElement("div");
+          meta.className = "app-meta";
+          meta.textContent = "v" + (app.version || "1.0") + " • " + fmtBytes(app.sizeBytes);
+
+          head.appendChild(row);
+          head.appendChild(meta);
+          top.appendChild(head);
+
+          const desc = document.createElement("p");
+          desc.className = "app-desc";
+          desc.textContent = app.tagline || app.description || "";
+
+          topWrap.appendChild(top);
+          topWrap.appendChild(desc);
+
+          const dl = document.createElement("a");
+          dl.className = "pill-btn pill-light pill-sm";
+          dl.style.width = "100%";
+          dl.href = dlHref;
+          dl.textContent = isWin ? "Windows için İndir" : isAnd ? "APK İndir" : "İndir";
+
+          card.appendChild(topWrap);
+          card.appendChild(dl);
+          grid.appendChild(card);
+        });
+      }
+
+      async function copyText(btn, value) {
+        if (!value) return;
+        try {
+          await navigator.clipboard.writeText(value);
+          const orig = btn.textContent;
+          btn.textContent = "Kopyalandı";
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        } catch {}
+      }
+
+      $("win-copy").addEventListener("click", (e) => copyText(e.currentTarget, state.desktop.sha256));
+      $("and-copy").addEventListener("click", (e) => copyText(e.currentTarget, state.android.sha256));
+      $("ios-copy").addEventListener("click", (e) => copyText(e.currentTarget, (isLocal ? REMOTE_ORIGIN : location.origin) + "/ios"));
+
+      $("and-qr-btn").addEventListener("click", () => {
+        const box = $("and-qr-box");
+        if (box.classList.contains("hidden")) {
+          const target = new URL(state.android.downloadUrl, REMOTE_ORIGIN).href;
+          $("and-qr-img").src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=" + encodeURIComponent(target);
+          box.classList.remove("hidden");
+        } else {
+          box.classList.add("hidden");
+        }
+      });
+
+      $("ios-qr-btn").addEventListener("click", () => {
+        const box = $("ios-qr-box");
+        if (box.classList.contains("hidden")) {
+          const target = (isLocal ? REMOTE_ORIGIN : location.origin) + "/ios";
+          $("ios-qr-img").src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=6&data=" + encodeURIComponent(target);
+          box.classList.remove("hidden");
+        } else {
+          box.classList.add("hidden");
+        }
+      });
+
+      async function boot() {
+        markCurrent();
+        try {
+          const res = await fetch(API + "/public/updates/manifest", { cache: "no-store" });
+          if (res.ok) {
+            const m = await res.json();
+            if (m.maintenance && m.maintenance.active) {
+              $("maint-msg").textContent = m.maintenance.message || "Sistemlerimiz güncelleniyor, kısa süre içinde tekrar hizmetinizdeyiz.";
+              if (m.maintenance.eta) {
+                $("maint-eta").textContent = "Tahmini süre: " + m.maintenance.eta;
+                $("maint-eta").classList.remove("hidden");
+              }
+              $("maint-overlay").classList.remove("hidden");
+            }
+            if (m.desktop) state.desktop = { ...state.desktop, ...m.desktop, downloadUrl: API + "/public/updates/download/desktop" };
+            if (m.android) state.android = { ...state.android, ...m.android, downloadUrl: API + "/public/updates/download/android" };
+
+            const ver = state.desktop.version !== "—" ? state.desktop.version : state.android.version;
+            $("hero-version").textContent = "v" + ver + " Yayında";
+            $("win-size").textContent = fmtBytes(state.desktop.sizeBytes);
+            $("win-file").textContent = state.desktop.fileName;
+            $("win-ver").textContent = "v" + state.desktop.version;
+            $("win-btn").href = state.desktop.downloadUrl;
+            if (state.desktop.sha256) $("win-copy").classList.remove("hidden");
+
+            $("and-size").textContent = fmtBytes(state.android.sizeBytes);
+            $("and-file").textContent = state.android.fileName;
+            $("and-ver").textContent = "v" + state.android.version + (state.android.versionCode ? " (#" + state.android.versionCode + ")" : "");
+            $("and-btn").href = state.android.downloadUrl;
+            if (state.android.sha256) $("and-copy").classList.remove("hidden");
+
+            const notes = state.desktop.notes || state.android.notes || "";
+            if (notes) {
+              $("notes-title").textContent = "v" + ver + " Yenilikleri: ";
+              $("notes-text").textContent = notes;
+              $("notes-bar").classList.remove("hidden");
+            }
+            updateHero();
+          }
+        } catch {
+          $("hero-version").textContent = "Hazır";
+        }
+
+        try {
+          const bRes = await fetch(API + "/api/access/broadcast", { cache: "no-store" });
+          if (bRes.ok) {
+            const b = await bRes.json();
+            const bc = b && b.broadcast ? b.broadcast : b;
+            if (bc && bc.active && bc.text) {
+              $("broadcast-text").textContent = bc.text;
+              $("broadcast-box").classList.remove("hidden");
+            }
+            if (b && b.maintenance && b.maintenance.active) {
+              $("maint-msg").textContent = b.maintenance.message || "Sistemlerimiz güncelleniyor, kısa süre içinde tekrar hizmetinizdeyiz.";
+              if (b.maintenance.eta) {
+                $("maint-eta").textContent = "Tahmini süre: " + b.maintenance.eta;
+                $("maint-eta").classList.remove("hidden");
+              }
+              $("maint-overlay").classList.remove("hidden");
+            }
+          }
+        } catch {}
+
+        try {
+          const aRes = await fetch(API + "/public/updates/apps/catalog", { cache: "no-store" });
+          if (aRes.ok) {
+            const a = await aRes.json();
+            state.apps = Array.isArray(a.apps) ? a.apps.filter((x) => x.enabled !== false) : [];
+            renderApps();
+          }
+        } catch {
+          $("apps-grid").innerHTML = '<div class="apps-empty">Katalog şu an yüklenemedi.</div>';
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

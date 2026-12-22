@@ -1,0 +1,7 @@
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/ios"
+  to = "/ios.html"
+  status = 200

@@ -1,0 +1,2249 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="bpdies" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content="bpdies iOS — iPhone ve iPad için Happ, Streisand ve sing-box kurulum merkezi." />
+  <link rel="manifest" href="/ios-manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/ios-icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/ios-icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="/ios-icon.svg" />
+  <title>bpdies İndir — iOS &amp; iPadOS Kurulum Merkezi</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --surface-hover: #f1f3f4;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --ink: #111827;
+      --ink-soft: #4b5563;
+      --ink-muted: #6b7280;
+      --pill-bg: #111827;
+      --pill-hover: #27272a;
+      --pill-text: #ffffff;
+      --blue: #2563eb;
+      --emerald: #059669;
+      --amber: #b45309;
+      --red: #dc2626;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 9999px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Google Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, system-ui, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    /* Subtle Antigravity-style top color wash */
+    .hero-canvas {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-canvas::before {
+      content: "";
+      position: absolute;
+      top: -140px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 960px;
+      height: 440px;
+      background:
+        radial-gradient(ellipse 40% 55% at 32% 45%, rgba(59, 130, 246, 0.11), transparent 72%),
+        radial-gradient(ellipse 38% 50% at 68% 40%, rgba(16, 185, 129, 0.1), transparent 72%),
+        radial-gradient(ellipse 35% 45% at 50% 60%, rgba(168, 85, 247, 0.07), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Clean White Header (matches index.html) */
+    .header-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.75);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+      text-align: center;
+    }
+
+    .pill-btn:active { transform: scale(0.985); }
+    .pill-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .pill-dark {
+      background: var(--pill-bg);
+      color: var(--pill-text);
+    }
+
+    .pill-dark:hover {
+      background: var(--pill-hover);
+      box-shadow: 0 6px 20px rgba(17, 24, 39, 0.14);
+    }
+
+    .pill-light {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .pill-light:hover {
+      background: var(--surface-hover);
+      border-color: #9ca3af;
+    }
+
+    .pill-soft {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .pill-soft:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .pill-lg {
+      padding: 14px 26px;
+      font-size: 15px;
+    }
+
+    .pill-sm {
+      padding: 8px 15px;
+      font-size: 13px;
+    }
+
+    .pill-full { width: 100%; }
+
+    .ghost-link {
+      background: transparent;
+      border: 0;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .ghost-link:hover {
+      background: var(--surface-hover);
+      color: var(--ink);
+    }
+
+    /* Status Chip */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #047857;
+      margin-bottom: 22px;
+    }
+
+    .status-chip::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .status-chip.pending {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink-soft);
+    }
+
+    .status-chip.pending::before {
+      background: var(--blue);
+    }
+
+    .status-chip.revoked {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #b91c1c;
+    }
+
+    .status-chip.vip {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+
+    /* Broadcast Banner */
+    .bc-banner {
+      margin-top: 20px;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .bc-banner.warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .bc-banner.critical {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 42px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(34px, 5.4vw, 58px);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      max-width: 18ch;
+    }
+
+    .hero-sub {
+      margin: 16px 0 0;
+      font-size: clamp(15.5px, 1.7vw, 18.5px);
+      color: var(--ink-soft);
+      max-width: 52ch;
+      font-weight: 400;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 auto 24px;
+      padding: 0 24px;
+    }
+
+    .toast {
+      max-width: 680px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(17, 24, 39, 0.14);
+    }
+
+    .toast:empty { display: none; }
+
+    .toast.err {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      box-shadow: none;
+    }
+
+    /* Gate Card (Unregistered / Pending / Revoked) */
+    .gate-section {
+      padding: 4px 0 48px;
+    }
+
+    .gate-card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+    }
+
+    .gate-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+
+    .gate-title {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .gate-desc {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input::placeholder { color: #9ca3af; }
+    .input:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+    }
+    .input.mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.06em;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-row .input { flex: 1; min-width: 0; }
+
+    .status-note {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    .status-note.revoked {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      border-top-color: var(--ink);
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .device-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-bottom: 16px;
+    }
+
+    .device-strip code {
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    /* Account Summary Strip */
+    .account-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .stat-k {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .stat-v {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quota-bar {
+      margin-top: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .quota-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--ink);
+      width: 0%;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+
+    /* Section Header (matches index.html) */
+    .section {
+      padding: 24px 0 48px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 6px 0 0;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 3-Column Client Cards (identical geometry to index.html .plat-grid) */
+    .plat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .plat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transition: background 0.16s, border-color 0.16s, transform 0.16s, box-shadow 0.16s;
+    }
+
+    .plat-card:hover {
+      background: #ffffff;
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(17, 24, 39, 0.06);
+    }
+
+    .plat-card.is-featured {
+      background: #ffffff;
+      border-color: var(--ink);
+      box-shadow: 0 16px 40px rgba(17, 24, 39, 0.07);
+    }
+
+    .plat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .client-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    .tag-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .plat-card h3 {
+      margin: 18px 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .plat-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .plat-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .plat-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Servers Band (matches index.html .store-surface) */
+    .store-surface {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 0;
+    }
+
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .srv-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .srv-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 22px rgba(17, 24, 39, 0.04);
+    }
+
+    .srv-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .srv-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #9ca3af;
+      flex-shrink: 0;
+    }
+
+    .srv-dot.ok { background: var(--emerald); }
+    .srv-dot.bad { background: var(--red); }
+
+    .srv-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .srv-ms {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+      flex-shrink: 0;
+    }
+
+    .srv-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.14s, border-color 0.14s;
+    }
+
+    .srv-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .hint {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Help & Backup Grid */
+    .aux-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .aux-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+    }
+
+    .aux-card summary {
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .aux-card summary::-webkit-details-marker { display: none; }
+    .aux-card summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .aux-card[open] summary::after { content: "−"; }
+
+    .tips-list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tips-list strong { color: var(--ink); }
+
+    .restore-panel {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    .restore-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover { background: var(--surface-hover); }
+    .mini-btn.ok {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #047857;
+    }
+
+    /* Discrete VIP row */
+    .vip-bar {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vip-toggle {
+      background: none;
+      border: 0;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .vip-toggle:hover {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .vip-toggle.active {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .vip-form {
+      display: none;
+      gap: 8px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .vip-form.open { display: flex; }
+
+    /* Footer (matches index.html) */
+    .footer {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover { color: var(--ink); }
+
+    .maint-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background:
+        radial-gradient(ellipse 55% 40% at 35% 10%, rgba(245, 158, 11, 0.10), transparent 70%),
+        radial-gradient(ellipse 50% 40% at 70% 15%, rgba(59, 130, 246, 0.08), transparent 70%),
+        #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .maint-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(17, 24, 39, 0.08);
+    }
+    .maint-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #b45309;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .maint-dot { width: 7px; height: 7px; border-radius: 50%; background: #f59e0b; }
+    .maint-card h2 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+    .maint-card p { margin: 12px 0 0; font-size: 15px; color: var(--ink-soft); line-height: 1.55; }
+    .maint-eta {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
+      padding: 6px 14px; border-radius: var(--radius-pill);
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 13px; font-weight: 500; color: var(--ink);
+    }
+    @keyframes maintSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes maintBob { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg) translateY(-3px); } }
+    .maint-gear { transform-origin: 154px 56px; animation: maintSpin 10s linear infinite; }
+    .maint-wrench { transform-origin: 132px 118px; animation: maintBob 2.4s ease-in-out infinite; }
+
+    @media (max-width: 960px) {
+      .plat-grid,
+      .account-strip,
+      .aux-grid { grid-template-columns: 1fr; }
+      .srv-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-center { display: none; }
+      .hero { padding: 44px 0 28px; }
+      .gate-card { padding: 24px 20px; border-radius: 22px; }
+      .plat-card { padding: 22px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="maint-overlay hidden" id="maintOverlay" role="dialog" aria-modal="true" aria-label="Bakım Modu">
+    <div class="maint-card">
+      <div style="width:176px;height:154px;margin:0 auto 14px;">
+        <svg viewBox="0 0 200 175" width="176" height="154" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="100" cy="92" r="68" fill="#fef3c7" opacity="0.65"/>
+          <g class="maint-gear">
+            <circle cx="154" cy="56" r="15" stroke="#f59e0b" stroke-width="4" stroke-dasharray="6 4"/>
+            <circle cx="154" cy="56" r="6" fill="#ffffff" stroke="#f59e0b" stroke-width="2.5"/>
+          </g>
+          <circle cx="44" cy="64" r="4" fill="#3b82f6" opacity="0.65"/>
+          <circle cx="52" cy="48" r="2.5" fill="#10b981" opacity="0.75"/>
+          <path d="M62 146C62 122 76 110 100 110C124 110 138 122 138 146V154H62V146Z" fill="#f59e0b"/>
+          <rect x="76" y="114" width="6" height="40" rx="2" fill="#fef3c7"/>
+          <rect x="118" y="114" width="6" height="40" rx="2" fill="#fef3c7"/>
+          <path d="M90 110L100 126L110 110H90Z" fill="#111827"/>
+          <circle cx="100" cy="84" r="21" fill="#fde68a"/>
+          <circle cx="93" cy="84" r="2.2" fill="#111827"/>
+          <circle cx="107" cy="84" r="2.2" fill="#111827"/>
+          <path d="M94 92C96.5 95 103.5 95 106 92" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M76 76C76 61 86.5 52 100 52C113.5 52 124 61 124 76H76Z" fill="#f59e0b"/>
+          <rect x="71" y="73" width="58" height="6" rx="3" fill="#d97706"/>
+          <rect x="96" y="51" width="8" height="22" rx="3" fill="#fbbf24"/>
+          <g class="maint-wrench">
+            <path d="M134 116L152 98" stroke="#6b7280" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="155" cy="95" r="8" stroke="#6b7280" stroke-width="4" fill="#ffffff"/>
+            <circle cx="132" cy="118" r="7" fill="#fde68a"/>
+          </g>
+          <rect x="34" y="152" width="132" height="10" rx="5" fill="#111827"/>
+          <path d="M46 152L54 162H64L56 152H46ZM76 152L84 162H94L86 152H76ZM106 152L114 162H124L116 152H106ZM136 152L144 162H154L146 152H136Z" fill="#f59e0b"/>
+        </svg>
+      </div>
+      <div class="maint-chip"><span class="maint-dot"></span><span>Planlı Bakım</span></div>
+      <h2>Bakımdayız</h2>
+      <p id="maintMsg">Sistemlerimiz güncelleniyor, kısa süre içinde tekrar hizmetinizdeyiz.</p>
+      <div class="maint-eta hidden" id="maintEta"></div>
+      <div style="margin-top:24px;">
+        <button type="button" class="pill-btn pill-dark pill-full" onclick="location.reload()">Durumu Yenile</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-bar">
+    <div class="wrap">
+      <header class="nav">
+        <a class="brand" href="/">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <span>bpdies</span>
+        </a>
+
+        <nav class="nav-center" aria-label="Ana menü">
+          <a class="nav-link" href="/#platformlar">Platformlar</a>
+          <a class="nav-link" href="/#uygulamalar">Uygulama Merkezi</a>
+          <a class="nav-link active" href="/ios">iOS Kurulumu</a>
+        </nav>
+
+        <a class="pill-btn pill-dark pill-sm" href="/">İndirme Merkezi</a>
+      </header>
+    </div>
+  </div>
+
+  <div class="hero-canvas">
+    <div class="wrap">
+      <div id="broadcastBanner" class="bc-banner hidden" role="status" aria-live="polite"></div>
+
+      <section class="hero">
+        <span id="modeBadge" class="status-chip pending">Erişim Kapısı</span>
+        <h1>iOS için bpdies.</h1>
+        <p class="hero-sub">
+          iPhone ve iPad üzerinde Happ, Streisand veya sing-box ile tek dokunuşta güvenli bağlantı kurun.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast-wrap">
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <main>
+    <!-- GATE: UNREGISTERED -->
+    <section id="gateUnregistered" class="gate-section">
+      <div class="wrap">
+        <div class="gate-card">
+          <div class="gate-eyebrow">Erişim Doğrulama</div>
+          <h2 class="gate-title">iOS kurulumunu açın</h2>
+          <p class="gate-desc">
+            Adınızı yazarak erişim isteyin. Yönetici onayladığında istemci kurulum butonları ve sunucu listeniz otomatik açılır.
+          </p>
+          <div class="field">
+            <label for="gateName">Adınız / Takma Adınız</label>
+            <input id="gateName" class="input" type="text" maxlength="40" placeholder="Örn: Ahmet" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="gateInvite">Davet Kodu (isteğe bağlı)</label>
+            <input id="gateInvite" class="input mono" type="text" maxlength="20" placeholder="482-910" autocomplete="off" />
+          </div>
+          <button id="btnRequestAccess" class="pill-btn pill-dark pill-lg pill-full" type="button">
+            Erişim İste
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GATE: PENDING -->
+    <section id="gatePending" class="gate-section hidden">
+      <div class="wrap">
+        <div class="gate-card">
+          <div class="gate-eyebrow">Onay Bekleniyor</div>
+          <h2 class="gate-title">İsteğiniz alındı</h2>
+          <div class="status-note">
+            <span class="spinner" aria-hidden="true"></span>
+            <div>Yönetici onayladığında bu sayfa otomatik olarak iOS kurulum merkezine geçecektir.</div>
+          </div>
+          <div class="device-strip">
+            <span id="pendingUserLabel">Kullanıcı</span>
+            <code id="pendingDeviceId">---</code>
+          </div>
+          <button id="btnCheckSync" class="pill-btn pill-light pill-full" type="button" style="margin-bottom: 18px;">
+            Durumu Kontrol Et
+          </button>
+          <div class="field" style="margin-bottom: 0;">
+            <label for="pendingInvite">Davet kodunuz varsa beklemeden açın</label>
+            <div class="input-row">
+              <input id="pendingInvite" class="input mono" type="text" maxlength="20" placeholder="482-910" />
+              <button id="btnPendingInvite" class="pill-btn pill-dark" type="button">Aç</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GATE: REVOKED -->
+    <section id="gateRevoked" class="gate-section hidden">
+      <div class="wrap">
+        <div class="gate-card">
+          <div class="gate-eyebrow" style="color: var(--red);">Erişim Durduruldu</div>
+          <h2 class="gate-title">Bu cihazın erişimi kapalı</h2>
+          <div class="status-note revoked">
+            <div id="revokedReasonText">Erişiminiz yönetici tarafından durduruldu. Yeni davet kodunuz varsa girebilirsiniz.</div>
+          </div>
+          <div class="field">
+            <label for="revokedInvite">Yeni Davet Kodu</label>
+            <div class="input-row">
+              <input id="revokedInvite" class="input mono" type="text" maxlength="20" placeholder="482-910" />
+              <button id="btnRevokedInvite" class="pill-btn pill-dark" type="button">Aç</button>
+            </div>
+          </div>
+          <button id="btnRevokedRetry" class="pill-btn pill-light pill-full" type="button">
+            Tekrar Kontrol Et
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROVED CONTENT (Full Download Center Layout) -->
+    <div id="approvedContent" class="hidden">
+      <section class="section" style="padding-top: 8px;">
+        <div class="wrap">
+          <div class="account-strip">
+            <div class="stat-card">
+              <div class="stat-k">Kalan Süre</div>
+              <div id="statExpiry" class="stat-v">Süresiz</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-k">Trafik / Kota</div>
+              <div id="statQuota" class="stat-v">0 MB</div>
+              <div id="quotaBarWrap" class="quota-bar hidden">
+                <div id="quotaBarFill" class="quota-fill"></div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-k">Hızlı İşlemler</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+                <button id="btnCopy" class="pill-btn pill-dark pill-sm" type="button">Tümünü Kopyala</button>
+                <button id="btnRefreshServers" class="pill-btn pill-light pill-sm" type="button">Yenile</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">İstemci seçin</h2>
+              <p class="section-sub">Uygulamayı App Store'dan indirin, ardından sunucularınızı tek dokunuşla aktarın.</p>
+            </div>
+          </div>
+
+          <div class="plat-grid">
+            <!-- Happ -->
+            <article class="plat-card is-featured">
+              <div>
+                <div class="plat-head">
+                  <img class="client-icon" src="/icon-happ.jpg" alt="Happ uygulaması ikonu" />
+                  <span class="tag tag-dark">Önerilen</span>
+                </div>
+                <h3>Happ</h3>
+                <p>Tek dokunuşta profil aktarımı, dahili gecikme testi ve hızlı geçiş desteği ile önerilen iOS istemcisi.</p>
+              </div>
+              <div class="plat-actions">
+                <button id="btnHappSub" class="pill-btn pill-dark pill-full" type="button">Happ ile Tek Tıkla Kur</button>
+                <a class="pill-btn pill-light pill-full pill-sm" href="https://apps.apple.com/tr/app/happ-proxy-utility/id6504287215" target="_blank" rel="noopener">App Store'dan İndir</a>
+                <div class="plat-foot">
+                  <span>Doğrudan ağlar</span>
+                  <button id="btnHappHomeSub" class="ghost-link" type="button">Otomatik abonelik</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Streisand -->
+            <article class="plat-card">
+              <div>
+                <div class="plat-head">
+                  <img class="client-icon" src="/icon-streisand.jpg" alt="Streisand uygulaması ikonu" />
+                  <span class="tag">Alternatif</span>
+                </div>
+                <h3>Streisand</h3>
+                <p>Hafif Xray istemcisi. Tek dokunuşla aktarım yapar ve tüm sunucuları panoya kopyalar.</p>
+              </div>
+              <div class="plat-actions">
+                <button id="btnStreisand" class="pill-btn pill-dark pill-full" type="button">Streisand ile Ekle</button>
+                <a class="pill-btn pill-light pill-full pill-sm" href="https://apps.apple.com/tr/app/streisand/id6450534064" target="_blank" rel="noopener">App Store'dan İndir</a>
+                <div class="plat-foot">
+                  <span>iOS 15+</span>
+                  <span>Panodan içe aktar</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- sing-box -->
+            <article class="plat-card">
+              <div>
+                <div class="plat-head">
+                  <img class="client-icon" src="/icon-singbox.jpg" alt="sing-box uygulaması ikonu" />
+                  <span class="tag">JSON Profil</span>
+                </div>
+                <h3>sing-box</h3>
+                <p>Gelişmiş profil yönetimi için hazır JSON yapılandırmasını indirin veya panoya kopyalayın.</p>
+              </div>
+              <div class="plat-actions">
+                <div class="btn-split">
+                  <button id="btnSingboxDownload" class="pill-btn pill-dark pill-sm" type="button">JSON İndir</button>
+                  <button id="btnSingboxCopy" class="pill-btn pill-light pill-sm" type="button">Kopyala</button>
+                </div>
+                <a class="pill-btn pill-light pill-full pill-sm" href="https://apps.apple.com/tr/app/sing-box-vt/id6673731168" target="_blank" rel="noopener">App Store'dan İndir</a>
+                <div class="plat-foot">
+                  <span>bpdies-singbox.json</span>
+                  <span>Yerel profil</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Servers Section -->
+      <section class="store-surface" id="sunucular">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">Yetkili sunucular</h2>
+              <p class="section-sub">Herhangi bir sunucuyu tek tek Happ'a ekleyebilirsiniz (<span id="srvCountLabel">...</span>).</p>
+            </div>
+          </div>
+
+          <div id="serverListBox" class="srv-grid">
+            <div class="hint">Yetkili sunucularınız yükleniyor...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help & Backup -->
+      <section class="section">
+        <div class="wrap">
+          <div class="aux-grid">
+            <details class="aux-card">
+              <summary>İlk Kurulum İpuçları</summary>
+              <ul class="tips-list">
+                <li><strong>iOS VPN İzni:</strong> İlk bağlantıda iOS VPN yapılandırması izni ister; <strong>İzin Ver</strong> diyerek onaylayın.</li>
+                <li><strong>En Hızlı Sunucu:</strong> Happ içinde gecikme testini çalıştırarak en düşük ms değerini veren sunucuyu seçin.</li>
+                <li><strong>Toplu Aktarım:</strong> Tek tık kurulumda tüm sunucular panoya da kopyalanır; Happ içinde <strong>(+) → Panodan Ekle</strong> ile hepsini ekleyebilirsiniz.</li>
+              </ul>
+            </details>
+
+            <details id="pwaTipBox" class="aux-card">
+              <summary id="pwaTipHeadline">Ana Ekrana Ekle ve Yedek Giriş</summary>
+              <p style="font-size: 14px; color: var(--ink-soft); margin: 12px 0 14px;">
+                Safari alt menüden <strong>Paylaş → Ana Ekrana Ekle</strong> yapabilirsiniz. Tarayıcı geçmişi silinirse tekrar onay beklemeden girmek için yedek bağlantı oluşturun.
+              </p>
+              <button id="btnCreateRestore" class="pill-btn pill-light pill-sm" type="button">
+                Yedek Giriş Bağlantısı Oluştur
+              </button>
+              <div id="restorePanel" class="restore-panel hidden">
+                <div id="restoreStatusText">Yedek giriş bağlantısı panoya kopyalandı.</div>
+                <div class="restore-actions">
+                  <button id="btnRestoreCopyAgain" class="mini-btn ok" type="button">Bağlantıyı Kopyala</button>
+                  <button id="btnRestoreArmHome" class="mini-btn" type="button">Ana Ekran İçin Hazırla</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="vip-bar">
+            <button id="vipToggle" class="vip-toggle" type="button">
+              Özel Erişim Anahtarı Gir
+            </button>
+            <div id="vipForm" class="vip-form">
+              <input id="vipInput" class="input" type="password" inputmode="numeric" placeholder="Erişim anahtarı..." autocomplete="off" />
+              <button id="vipSubmit" class="pill-btn pill-dark" type="button">Uygula</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="wrap">
+    <footer class="footer">
+      <div>bpdies</div>
+      <div class="footer-links">
+        <a href="/">İndirme Merkezi</a>
+        <a href="/#platformlar">Platformlar</a>
+        <a href="/#uygulamalar">Uygulama Merkezi</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var LS_DID = "bpdies_ios_did";
+      var LS_TOK = "bpdies_ios_tok";
+      var LS_NAME = "bpdies_ios_name";
+      var SS_VIP = "bpdies_ios_vip_key";
+
+      function encodeBase64UrlUtf8(str) {
+        var bytes = encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function (_, p1) {
+          return String.fromCharCode(parseInt(p1, 16));
+        });
+        return btoa(bytes).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      }
+
+      function decodeBase64UrlUtf8(b64u) {
+        var b64 = String(b64u || "").replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        var bin = atob(b64);
+        var pct = "";
+        for (var i = 0; i < bin.length; i++) {
+          pct += "%" + ("00" + bin.charCodeAt(i).toString(16)).slice(-2);
+        }
+        return decodeURIComponent(pct);
+      }
+
+      function decodeBase64Utf8(b64) {
+        var bin = atob(String(b64 || "").trim());
+        try {
+          var pct = "";
+          for (var i = 0; i < bin.length; i++) {
+            pct += "%" + ("00" + bin.charCodeAt(i).toString(16)).slice(-2);
+          }
+          return decodeURIComponent(pct);
+        } catch (e) {
+          return bin;
+        }
+      }
+
+      var restoredFromHash = false;
+      (function tryRestoreFromHash() {
+        var rawHash = window.location.hash || "";
+        var match = rawHash.match(/^#restore=([A-Za-z0-9\-_]+)$/);
+        if (!match) return;
+        try {
+          var parsed = JSON.parse(decodeBase64UrlUtf8(match[1]));
+          if (
+            parsed &&
+            typeof parsed === "object" &&
+            typeof parsed.deviceId === "string" &&
+            parsed.deviceId.trim().length >= 8 &&
+            typeof parsed.deviceToken === "string" &&
+            parsed.deviceToken.trim().length >= 8
+          ) {
+            try {
+              localStorage.setItem(LS_DID, parsed.deviceId.trim());
+              localStorage.setItem(LS_TOK, parsed.deviceToken.trim());
+              if (typeof parsed.name === "string" && parsed.name.trim()) {
+                localStorage.setItem(LS_NAME, parsed.name.trim().slice(0, 40));
+              }
+            } catch (e) {}
+            restoredFromHash = true;
+          }
+        } catch (e) {}
+        try {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        } catch (e) {}
+      })();
+
+      function getOrCreateDeviceId() {
+        var id = "";
+        try { id = localStorage.getItem(LS_DID) || ""; } catch (e) {}
+        if (id && id.length >= 12) return id;
+        var arr = new Uint8Array(12);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(arr);
+        } else {
+          for (var i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+        }
+        var hex = "";
+        for (var j = 0; j < arr.length; j++) {
+          hex += ("0" + arr[j].toString(16)).slice(-2);
+        }
+        id = "ios_" + hex;
+        try { localStorage.setItem(LS_DID, id); } catch (e) {}
+        return id;
+      }
+
+      var deviceId = getOrCreateDeviceId();
+      var deviceToken = "";
+      var userName = "";
+      var vipKey = "";
+      try {
+        deviceToken = localStorage.getItem(LS_TOK) || "";
+        userName = localStorage.getItem(LS_NAME) || "";
+      } catch (e) {}
+      try {
+        vipKey = sessionStorage.getItem(SS_VIP) || "";
+      } catch (e) {}
+
+      var pollTimer = null;
+      var currentStatus = deviceToken ? "pending" : "unregistered";
+      var healthByName = {};
+      var cachedServers = null;
+      var lastSyncAt = 0;
+      var restoreUrlArmed = false;
+
+      var toastEl = document.getElementById("toast");
+      var badgeEl = document.getElementById("modeBadge");
+      var elUnreg = document.getElementById("gateUnregistered");
+      var elPending = document.getElementById("gatePending");
+      var elRevoked = document.getElementById("gateRevoked");
+      var elApproved = document.getElementById("approvedContent");
+      var elPendingUser = document.getElementById("pendingUserLabel");
+      var elPendingDid = document.getElementById("pendingDeviceId");
+      var elRevokedReason = document.getElementById("revokedReasonText");
+      var elVipToggle = document.getElementById("vipToggle");
+      var elVipForm = document.getElementById("vipForm");
+      var elVipInput = document.getElementById("vipInput");
+
+      if (userName) {
+        document.getElementById("gateName").value = userName;
+      }
+
+      (function initPwaTipCopy() {
+        var headline = document.getElementById("pwaTipHeadline");
+        if (headline && window.navigator && window.navigator.standalone) {
+          headline.textContent = "Yedek Giriş Bağlantısı";
+        }
+      })();
+
+      function fmtBytes(n) {
+        var b = Number(n) || 0;
+        if (b >= 1073741824) return (b / 1073741824).toFixed(2) + " GB";
+        if (b >= 1048576) return (b / 1048576).toFixed(1) + " MB";
+        if (b >= 1024) return Math.round(b / 1024) + " KB";
+        return b + " B";
+      }
+
+      function showMsg(msg, isErr) {
+        toastEl.textContent = msg || "";
+        toastEl.className = isErr ? "toast err" : "toast";
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            fallbackCopy(text);
+          });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function buildVipHeaders(customKey) {
+        var key = customKey !== undefined ? customKey : vipKey;
+        var h = {};
+        if (key) {
+          h["X-Vip-Key"] = key;
+          h["X-Admin-Key"] = key;
+        }
+        return h;
+      }
+
+      function updateVipUi() {
+        if (vipKey) {
+          elVipToggle.textContent = "Özel Erişim Aktif • Kapat";
+          elVipToggle.classList.add("active");
+          if (currentStatus === "approved") {
+            badgeEl.textContent = "Özel Erişim Aktif • " + (userName || "iOS");
+            badgeEl.className = "status-chip vip";
+          }
+        } else {
+          elVipToggle.textContent = "Özel Erişim Anahtarı Gir";
+          elVipToggle.classList.remove("active");
+          if (currentStatus === "approved") {
+            badgeEl.textContent = "Onaylı • " + (userName || "iOS");
+            badgeEl.className = "status-chip";
+          }
+        }
+      }
+
+      function applyAccountMeta(data) {
+        if (!data || typeof data !== "object") return;
+        var bcEl = document.getElementById("broadcastBanner");
+        if (bcEl) {
+          if (data.broadcast && data.broadcast.active && data.broadcast.text) {
+            bcEl.textContent = data.broadcast.text;
+            var lvl = data.broadcast.level;
+            var safeLvl = (lvl === "warning" || lvl === "critical") ? lvl : "info";
+            bcEl.className = "bc-banner " + safeLvl;
+          } else {
+            bcEl.className = "bc-banner hidden";
+            bcEl.textContent = "";
+          }
+        }
+
+        var expEl = document.getElementById("statExpiry");
+        if (expEl) {
+          if (typeof data.daysLeft === "number") {
+            expEl.textContent = data.daysLeft > 0 ? data.daysLeft + " gün" : "Süresi doldu";
+            expEl.style.color = data.daysLeft <= 3 ? "#b45309" : "";
+          } else {
+            expEl.textContent = "Süresiz";
+            expEl.style.color = "#059669";
+          }
+        }
+
+        var qEl = document.getElementById("statQuota");
+        var qWrap = document.getElementById("quotaBarWrap");
+        var qFill = document.getElementById("quotaBarFill");
+        if (qEl) {
+          var used = Number(data.totalBytes) || 0;
+          var qGb = Number(data.quotaGb) || 0;
+          if (qGb > 0) {
+            qEl.textContent = fmtBytes(used) + " / " + qGb + " GB";
+            var pct = Math.min(100, Math.round((used / (qGb * 1073741824)) * 100));
+            if (qWrap) qWrap.classList.remove("hidden");
+            if (qFill) {
+              qFill.style.width = pct + "%";
+              qFill.style.background = pct >= 85 ? "#dc2626" : "#111827";
+            }
+          } else {
+            qEl.textContent = fmtBytes(used) + " (Sınırsız)";
+            if (qWrap) qWrap.classList.add("hidden");
+            if (qFill) qFill.style.width = "0%";
+          }
+        }
+
+        if (Array.isArray(data.serversHealth)) {
+          healthByName = {};
+          data.serversHealth.forEach(function (g) {
+            if (g && g.name) healthByName[String(g.name).toLowerCase()] = g;
+          });
+        }
+      }
+
+      function setRevokedState(reasonText) {
+        var defaultMsg = "Erişiminiz yönetici tarafından durduruldu. Yeni davet kodunuz varsa girebilirsiniz.";
+        if (elRevokedReason) {
+          elRevokedReason.textContent = (reasonText && String(reasonText).trim()) ? String(reasonText).trim() : defaultMsg;
+        }
+        cachedServers = null;
+        renderState("revoked");
+      }
+
+      function stopPolling() {
+        if (pollTimer) {
+          clearInterval(pollTimer);
+          pollTimer = null;
+        }
+      }
+
+      function startPolling() {
+        stopPolling();
+        if (document.hidden) return;
+        pollTimer = setInterval(function () {
+          if (document.hidden) {
+            stopPolling();
+            return;
+          }
+          if (currentStatus === "pending") {
+            syncAccess(true);
+          } else {
+            stopPolling();
+          }
+        }, 4000);
+      }
+
+      function renderState(status, opts) {
+        var prevStatus = currentStatus;
+        currentStatus = status;
+        elUnreg.classList.add("hidden");
+        elPending.classList.add("hidden");
+        elRevoked.classList.add("hidden");
+        elApproved.classList.add("hidden");
+
+        if (status === "approved") {
+          stopPolling();
+          elApproved.classList.remove("hidden");
+          fetch("/api/access/broadcast", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && d.maintenance && d.maintenance.active) {
+            var msgEl = document.getElementById("maintMsg");
+            var etaEl = document.getElementById("maintEta");
+            var ov = document.getElementById("maintOverlay");
+            if (msgEl && d.maintenance.message) msgEl.textContent = d.maintenance.message;
+            if (etaEl && d.maintenance.eta) {
+              etaEl.textContent = "Tahmini süre: " + d.maintenance.eta;
+              etaEl.classList.remove("hidden");
+            }
+            if (ov) ov.classList.remove("hidden");
+          }
+        })
+        .catch(function () {});
+
+      updateVipUi();
+          var shouldLoad = !opts || !opts.skipServerReload;
+          if (shouldLoad && (prevStatus !== "approved" || !cachedServers || (opts && opts.forceReloadServers))) {
+            loadServerList(!(opts && opts.verboseServers));
+          } else if (cachedServers) {
+            renderServerItems(cachedServers);
+          }
+        } else if (status === "pending") {
+          elPending.classList.remove("hidden");
+          elPendingUser.textContent = userName || "Kullanıcı";
+          elPendingDid.textContent = deviceId.slice(0, 10);
+          badgeEl.textContent = "Onay Bekleniyor";
+          badgeEl.className = "status-chip pending";
+          startPolling();
+        } else if (status === "revoked") {
+          stopPolling();
+          elRevoked.classList.remove("hidden");
+          badgeEl.textContent = "Erişim Durduruldu";
+          badgeEl.className = "status-chip revoked";
+        } else {
+          stopPolling();
+          elUnreg.classList.remove("hidden");
+          badgeEl.textContent = "Erişim Kapısı";
+          badgeEl.className = "status-chip pending";
+        }
+      }
+
+      function parseVlessRemark(uri, idx) {
+        var hashIdx = uri.indexOf("#");
+        if (hashIdx !== -1 && hashIdx + 1 < uri.length) {
+          try {
+            return decodeURIComponent(uri.slice(hashIdx + 1));
+          } catch (e) {
+            return uri.slice(hashIdx + 1);
+          }
+        }
+        return "Sunucu #" + (idx + 1);
+      }
+
+      function parseHttpError(resp) {
+        return resp.text().then(function (txt) {
+          var reason = "";
+          try {
+            var obj = JSON.parse(txt);
+            if (obj && obj.error) reason = String(obj.error);
+          } catch (e) {}
+          var err = new Error(reason || ("HTTP " + resp.status));
+          err.status = resp.status;
+          err.revoked = resp.status === 403;
+          err.reason = reason;
+          throw err;
+        });
+      }
+
+      function fetchDecodedVlessText(overrideVipKey) {
+        var subUrl = "/sub/" + encodeURIComponent(deviceToken);
+        var hdrs = buildVipHeaders(overrideVipKey);
+        return fetch(subUrl, { cache: "no-store", headers: hdrs })
+          .then(function (r) {
+            if (!r.ok) return parseHttpError(r);
+            var titleHdr = r.headers.get("Profile-Title") || "";
+            return r.text().then(function (b64) {
+              return { b64: b64, titleHdr: titleHdr };
+            });
+          })
+          .then(function (payload) {
+            var decoded = decodeBase64Utf8(payload.b64);
+            var lines = decoded
+              .split(/\r?\n/)
+              .map(function (s) { return s.trim(); })
+              .filter(function (s) { return s.indexOf("vless://") === 0; });
+            if (!lines.length) {
+              var emptyErr = new Error("Henüz atanmış sunucu yok.");
+              emptyErr.empty = true;
+              throw emptyErr;
+            }
+            return {
+              all: lines.join("\n"),
+              first: lines[0],
+              lines: lines,
+              count: lines.length,
+              rawDecoded: decoded,
+              titleHdr: payload.titleHdr
+            };
+          });
+      }
+
+      function matchHealth(label) {
+        var matched = null;
+        var lowerLbl = String(label || "").toLowerCase();
+        var strippedLbl = lowerLbl.replace(/^[^\wğüşıöç]+/i, "");
+        Object.keys(healthByName).forEach(function (k) {
+          if (lowerLbl.indexOf(k) !== -1 || (strippedLbl && k.indexOf(strippedLbl) !== -1)) {
+            matched = healthByName[k];
+          }
+        });
+        return matched;
+      }
+
+      function renderServerItems(res) {
+        var box = document.getElementById("serverListBox");
+        var countEl = document.getElementById("srvCountLabel");
+        if (!box || !res) return;
+        if (countEl) countEl.textContent = res.count + " sunucu";
+        box.textContent = "";
+        res.lines.forEach(function (uri, idx) {
+          var row = document.createElement("div");
+          row.className = "srv-item";
+
+          var left = document.createElement("div");
+          left.className = "srv-left";
+
+          var label = parseVlessRemark(uri, idx);
+          var matched = matchHealth(label);
+
+          var dot = document.createElement("span");
+          if (matched) {
+            dot.className = "srv-dot " + (matched.ok ? "ok" : "bad");
+            dot.title = matched.ok ? "Çevrimiçi" : "Erişilemiyor";
+          } else {
+            dot.className = "srv-dot";
+            dot.title = "Durum bilgisi bekleniyor";
+          }
+
+          var nameSpan = document.createElement("span");
+          nameSpan.className = "srv-name";
+          nameSpan.textContent = label;
+
+          left.appendChild(dot);
+          left.appendChild(nameSpan);
+
+          if (matched && matched.ok && matched.latencyMs) {
+            var msSpan = document.createElement("span");
+            msSpan.className = "srv-ms";
+            msSpan.textContent = matched.latencyMs + " ms";
+            left.appendChild(msSpan);
+          }
+
+          var addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "srv-btn";
+          addBtn.textContent = "Happ'a Ekle";
+          addBtn.setAttribute("aria-label", label + " sunucusunu Happ'a ekle");
+          addBtn.addEventListener("click", function () {
+            copyText(uri).then(function () {
+              showMsg(label + " Happ'a aktarılıyor...");
+              window.location.href = "happ://add/" + uri;
+            });
+          });
+
+          row.appendChild(left);
+          row.appendChild(addBtn);
+          box.appendChild(row);
+        });
+      }
+
+      function handleServerFetchError(err, fallbackBoxMessage) {
+        if (err && err.revoked) {
+          var msg = err.reason || "Erişiminiz durduruldu veya cihaz yetkisi iptal edildi.";
+          showMsg(msg, true);
+          setRevokedState(msg);
+          return true;
+        }
+        var box = document.getElementById("serverListBox");
+        var countEl = document.getElementById("srvCountLabel");
+        if (fallbackBoxMessage && box) {
+          if (countEl) countEl.textContent = "0 sunucu";
+          box.textContent = "";
+          var hint = document.createElement("div");
+          hint.className = "hint";
+          hint.textContent = (err && err.empty)
+            ? "Henüz bu cihaza atanmış sunucu yok."
+            : fallbackBoxMessage;
+          box.appendChild(hint);
+        }
+        return false;
+      }
+
+      function loadServerList(silent) {
+        var box = document.getElementById("serverListBox");
+        if (!box) return Promise.resolve();
+        if (!silent) {
+          box.textContent = "";
+          var loading = document.createElement("div");
+          loading.className = "hint";
+          loading.textContent = "Sunucular yenileniyor...";
+          box.appendChild(loading);
+        }
+        return fetchDecodedVlessText()
+          .then(function (res) {
+            cachedServers = res;
+            renderServerItems(res);
+            if (!silent) showMsg(res.count + " yetkili sunucu ve hesap durumu güncellendi.");
+          })
+          .catch(function (err) {
+            if (!handleServerFetchError(err, "Sunucular alınamadı. Bağlantınızı kontrol edip Yenile'ye basın.")) {
+              if (!silent) showMsg("Sunucu listesi alınamadı, tekrar deneyin.", true);
+            }
+          });
+      }
+
+      function requestAccess(nameVal, inviteVal) {
+        var cleanName = String(nameVal || "").trim();
+        var cleanCode = String(inviteVal || "").trim().toUpperCase();
+        if (cleanName.length < 2) {
+          showMsg("Lütfen en az 2 karakterlik adınızı girin.", true);
+          return;
+        }
+        showMsg("İstek gönderiliyor...");
+        fetch("/api/access/request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({
+            deviceId: deviceId,
+            name: cleanName,
+            platform: "ios",
+            inviteCode: cleanCode
+          })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || !data.ok) {
+              showMsg((data && data.error) || "İstek gönderilemedi.", true);
+              return;
+            }
+            if (data.deviceToken) {
+              deviceToken = data.deviceToken;
+              try { localStorage.setItem(LS_TOK, deviceToken); } catch (e) {}
+            }
+            userName = data.name || cleanName;
+            try { localStorage.setItem(LS_NAME, userName); } catch (e) {}
+
+            if (data.status === "approved") {
+              applyAccountMeta(data);
+              showMsg("Erişim onaylandı.");
+              renderState("approved");
+              syncAccess(true);
+            } else if (data.status === "revoked") {
+              var revMsg = data.error || data.reason || "Erişiminiz yönetici tarafından durduruldu.";
+              showMsg(revMsg, true);
+              setRevokedState(revMsg);
+            } else {
+              showMsg("İstek gönderildi, yönetici onayı bekleniyor.");
+              renderState("pending");
+            }
+          })
+          .catch(function () {
+            showMsg("Sunucuya ulaşılamadı, tekrar deneyin.", true);
+          });
+      }
+
+      function syncAccess(silent, opts) {
+        opts = opts || {};
+        if (!deviceToken) {
+          renderState("unregistered");
+          return;
+        }
+        if (!silent) showMsg("Durum ve sunucular yenileniyor...");
+        lastSyncAt = Date.now();
+        fetch("/api/access/sync", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({
+            deviceId: deviceId,
+            deviceToken: deviceToken
+          })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data) return;
+            if (data.status === "approved" && data.ok) {
+              if (data.name) {
+                userName = data.name;
+                try { localStorage.setItem(LS_NAME, userName); } catch (e) {}
+              }
+              applyAccountMeta(data);
+              if (!silent && !opts.forceReloadServers) showMsg("Erişiminiz aktif.");
+              renderState("approved", {
+                forceReloadServers: Boolean(opts.forceReloadServers),
+                verboseServers: !silent && Boolean(opts.forceReloadServers)
+              });
+            } else if (data.status === "pending") {
+              if (!silent) showMsg("Henüz onaylanmadı, bekleniyor...");
+              renderState("pending");
+            } else if (data.status === "revoked") {
+              var revMsg = data.error || data.reason || "Erişiminiz yönetici tarafından durduruldu.";
+              showMsg(revMsg, true);
+              setRevokedState(revMsg);
+            } else {
+              deviceToken = "";
+              try { localStorage.removeItem(LS_TOK); } catch (e) {}
+              if (!silent) showMsg("");
+              renderState("unregistered");
+            }
+          })
+          .catch(function () {
+            if (!silent) showMsg("Bağlantı hatası, tekrar deneyin.", true);
+          });
+      }
+
+      function getHomeHappSubUrl() {
+        var url = window.location.origin + "/happ/" + encodeURIComponent(deviceToken);
+        return vipKey ? url + "?key=" + encodeURIComponent(vipKey) : url;
+      }
+
+      function buildRestoreUrl() {
+        var payload = encodeBase64UrlUtf8(JSON.stringify({
+          deviceId: deviceId,
+          deviceToken: deviceToken,
+          name: userName || ""
+        }));
+        return window.location.origin + window.location.pathname + "#restore=" + payload;
+      }
+
+      function fetchSingboxProfile() {
+        var url = "/singbox?k=" + encodeURIComponent(deviceToken);
+        return fetch(url, { cache: "no-store", headers: buildVipHeaders() })
+          .then(function (r) {
+            if (!r.ok) return parseHttpError(r);
+            return r.text();
+          });
+      }
+
+      document.getElementById("btnRequestAccess").addEventListener("click", function () {
+        requestAccess(
+          document.getElementById("gateName").value,
+          document.getElementById("gateInvite").value
+        );
+      });
+
+      document.getElementById("btnCheckSync").addEventListener("click", function () {
+        syncAccess(false);
+      });
+
+      document.getElementById("btnPendingInvite").addEventListener("click", function () {
+        requestAccess(
+          userName || document.getElementById("gateName").value || "Kullanıcı",
+          document.getElementById("pendingInvite").value
+        );
+      });
+
+      document.getElementById("btnRevokedInvite").addEventListener("click", function () {
+        requestAccess(
+          userName || document.getElementById("gateName").value || "Kullanıcı",
+          document.getElementById("revokedInvite").value
+        );
+      });
+
+      document.getElementById("btnRevokedRetry").addEventListener("click", function () {
+        syncAccess(false);
+      });
+
+      document.getElementById("btnHappSub").addEventListener("click", function () {
+        showMsg("Sunucular hazırlanıyor...");
+        var p = cachedServers ? Promise.resolve(cachedServers) : fetchDecodedVlessText();
+        p.then(function (res) {
+          cachedServers = res;
+          return copyText(res.all).then(function () {
+            if (res.count === 1) {
+              showMsg("Sunucu Happ'a aktarılıyor...");
+            } else {
+              showMsg("İlk sunucu Happ'a aktarılıyor ve tüm " + res.count + " sunucu panoya kopyalandı.");
+            }
+            window.location.href = "happ://add/" + res.first;
+          });
+        }).catch(function (err) {
+          if (!handleServerFetchError(err, null)) {
+            showMsg("Sunucular alınamadı. Bağlantınızı kontrol edip Yenile'ye basın.", true);
+          }
+        });
+      });
+
+      document.getElementById("btnHappHomeSub").addEventListener("click", function () {
+        var hUrl = getHomeHappSubUrl();
+        copyText(hUrl).then(function () {
+          showMsg("Otomatik abonelik bağlantısı Happ'a gönderiliyor...");
+          window.location.href = "happ://add/" + hUrl;
+        });
+      });
+
+      document.getElementById("btnStreisand").addEventListener("click", function () {
+        showMsg("Sunucular hazırlanıyor...");
+        var p = cachedServers ? Promise.resolve(cachedServers) : fetchDecodedVlessText();
+        p.then(function (res) {
+          cachedServers = res;
+          return copyText(res.all).then(function () {
+            showMsg(res.count + " sunucu kopyalandı, Streisand açılıyor.");
+            window.location.href = "streisand://import/" + res.first;
+          });
+        }).catch(function (err) {
+          if (!handleServerFetchError(err, null)) {
+            showMsg("Streisand için sunucular alınamadı.", true);
+          }
+        });
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", function () {
+        showMsg("Sunucular kopyalanıyor...");
+        fetchDecodedVlessText()
+          .then(function (res) {
+            cachedServers = res;
+            renderServerItems(res);
+            return copyText(res.all).then(function () {
+              showMsg(res.count + " sunucu panoya kopyalandı. Happ içinde (+) → Panodan Ekle yapabilirsiniz.");
+            });
+          })
+          .catch(function (err) {
+            if (!handleServerFetchError(err, null)) {
+              showMsg("Kopyalanamadı, tekrar deneyin.", true);
+            }
+          });
+      });
+
+      document.getElementById("btnSingboxCopy").addEventListener("click", function () {
+        showMsg("sing-box profili alınıyor...");
+        fetchSingboxProfile()
+          .then(function (jsonText) {
+            return copyText(jsonText).then(function () {
+              showMsg("sing-box JSON profili panoya kopyalandı.");
+            });
+          })
+          .catch(function (err) {
+            if (!handleServerFetchError(err, null)) {
+              showMsg("sing-box profili alınamadı, tekrar deneyin.", true);
+            }
+          });
+      });
+
+      document.getElementById("btnSingboxDownload").addEventListener("click", function () {
+        showMsg("sing-box dosyası hazırlanıyor...");
+        fetchSingboxProfile()
+          .then(function (jsonText) {
+            var blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+            var blobUrl = URL.createObjectURL(blob);
+            var a = document.createElement("a");
+            a.href = blobUrl;
+            a.download = "bpdies-singbox.json";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 5000);
+            showMsg("bpdies-singbox.json indiriliyor.");
+          })
+          .catch(function (err) {
+            if (!handleServerFetchError(err, null)) {
+              showMsg("sing-box dosyası indirilemedi, tekrar deneyin.", true);
+            }
+          });
+      });
+
+      document.getElementById("btnRefreshServers").addEventListener("click", function () {
+        syncAccess(false, { forceReloadServers: true });
+      });
+
+      var elRestorePanel = document.getElementById("restorePanel");
+      var elRestoreStatus = document.getElementById("restoreStatusText");
+      var elBtnRestoreArm = document.getElementById("btnRestoreArmHome");
+
+      document.getElementById("btnCreateRestore").addEventListener("click", function () {
+        if (!deviceToken) return;
+        var restoreUrl = buildRestoreUrl();
+        copyText(restoreUrl).then(function () {
+          elRestorePanel.classList.remove("hidden");
+          elRestoreStatus.textContent = "Yedek giriş bağlantısı panoya kopyalandı. Apple Notlar'da saklayabilirsiniz.";
+          showMsg("Yedek giriş bağlantısı kopyalandı.");
+        });
+      });
+
+      document.getElementById("btnRestoreCopyAgain").addEventListener("click", function () {
+        if (!deviceToken) return;
+        copyText(buildRestoreUrl()).then(function () {
+          showMsg("Yedek giriş bağlantısı tekrar kopyalandı.");
+        });
+      });
+
+      elBtnRestoreArm.addEventListener("click", function () {
+        if (!deviceToken) return;
+        if (!restoreUrlArmed) {
+          var payload = encodeBase64UrlUtf8(JSON.stringify({
+            deviceId: deviceId,
+            deviceToken: deviceToken,
+            name: userName || ""
+          }));
+          try {
+            history.replaceState(null, "", window.location.pathname + window.location.search + "#restore=" + payload);
+          } catch (e) {}
+          restoreUrlArmed = true;
+          elBtnRestoreArm.textContent = "Adresi Temizle";
+          elRestoreStatus.textContent = "Adres hazır. Şimdi Safari alt menüden Paylaş → Ana Ekrana Ekle yapın.";
+          showMsg("Ana Ekran için adres hazırlandı.");
+        } else {
+          try {
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          } catch (e) {}
+          restoreUrlArmed = false;
+          elBtnRestoreArm.textContent = "Ana Ekran İçin Hazırla";
+          elRestoreStatus.textContent = "Adres çubuğu temizlendi.";
+          showMsg("Adres çubuğu temizlendi.");
+        }
+      });
+
+      elVipToggle.addEventListener("click", function () {
+        if (vipKey) {
+          vipKey = "";
+          try { sessionStorage.removeItem(SS_VIP); } catch (e) {}
+          cachedServers = null;
+          fetch("/api/access/broadcast", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && d.maintenance && d.maintenance.active) {
+            var msgEl = document.getElementById("maintMsg");
+            var etaEl = document.getElementById("maintEta");
+            var ov = document.getElementById("maintOverlay");
+            if (msgEl && d.maintenance.message) msgEl.textContent = d.maintenance.message;
+            if (etaEl && d.maintenance.eta) {
+              etaEl.textContent = "Tahmini süre: " + d.maintenance.eta;
+              etaEl.classList.remove("hidden");
+            }
+            if (ov) ov.classList.remove("hidden");
+          }
+        })
+        .catch(function () {});
+
+      updateVipUi();
+          showMsg("Özel erişim kapatıldı, standart sunucular yükleniyor...");
+          loadServerList(true);
+          return;
+        }
+        elVipForm.classList.toggle("open");
+      });
+
+      document.getElementById("vipSubmit").addEventListener("click", function () {
+        var val = elVipInput.value.trim();
+        if (!val) return;
+        showMsg("Erişim anahtarı kontrol ediliyor...");
+        fetchDecodedVlessText(val)
+          .then(function (res) {
+            var isVipResp = (res.rawDecoded && res.rawDecoded.indexOf("VIP") !== -1) ||
+              (res.titleHdr && res.titleHdr.indexOf("VklQ") !== -1);
+            if (isVipResp) {
+              vipKey = val;
+              try { sessionStorage.setItem(SS_VIP, val); } catch (e) {}
+              elVipInput.value = "";
+              elVipForm.classList.remove("open");
+              cachedServers = res;
+              fetch("/api/access/broadcast", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && d.maintenance && d.maintenance.active) {
+            var msgEl = document.getElementById("maintMsg");
+            var etaEl = document.getElementById("maintEta");
+            var ov = document.getElementById("maintOverlay");
+            if (msgEl && d.maintenance.message) msgEl.textContent = d.maintenance.message;
+            if (etaEl && d.maintenance.eta) {
+              etaEl.textContent = "Tahmini süre: " + d.maintenance.eta;
+              etaEl.classList.remove("hidden");
+            }
+            if (ov) ov.classList.remove("hidden");
+          }
+        })
+        .catch(function () {});
+
+      updateVipUi();
+              renderServerItems(res);
+              showMsg("Özel erişim aktif edildi.");
+            } else {
+              showMsg("Erişim anahtarı hatalı.", true);
+            }
+          })
+          .catch(function (err) {
+            if (!handleServerFetchError(err, null)) {
+              showMsg("Bağlantı hatası, tekrar deneyin.", true);
+            }
+          });
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          stopPolling();
+        } else {
+          if (currentStatus === "pending" && deviceToken) {
+            syncAccess(true);
+            startPolling();
+          } else if (currentStatus === "approved" && deviceToken && (Date.now() - lastSyncAt > 15000)) {
+            syncAccess(true);
+          }
+        }
+      });
+
+      fetch("/api/access/broadcast", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && d.maintenance && d.maintenance.active) {
+            var msgEl = document.getElementById("maintMsg");
+            var etaEl = document.getElementById("maintEta");
+            var ov = document.getElementById("maintOverlay");
+            if (msgEl && d.maintenance.message) msgEl.textContent = d.maintenance.message;
+            if (etaEl && d.maintenance.eta) {
+              etaEl.textContent = "Tahmini süre: " + d.maintenance.eta;
+              etaEl.classList.remove("hidden");
+            }
+            if (ov) ov.classList.remove("hidden");
+          }
+        })
+        .catch(function () {});
+
+      updateVipUi();
+      if (restoredFromHash) {
+        showMsg("Yedek giriş bilgileri yüklendi, oturum doğrulanıyor...");
+      }
+      if (deviceToken) {
+        renderState("pending");
+        syncAccess(true);
+      } else {
+        renderState("unregistered");
+      }
+    })();
+  </script>
+</body>
+</html>
