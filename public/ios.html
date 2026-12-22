@@ -1091,6 +1091,17 @@
           <button id="btnRequestAccess" class="pill-btn pill-dark pill-lg pill-full" type="button">
             Erişim İste
           </button>
+          <div style="margin:22px 0 16px;border-top:1px solid var(--border);position:relative;text-align:center;">
+            <span style="position:relative;top:-10px;background:var(--surface);padding:0 12px;font-size:12px;color:var(--ink-muted);font-weight:600;">ZATEN ONAYLI MISINIZ?</span>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="gateRecoveryCode">Kişisel Erişim Kodu ile Giriş</label>
+            <div class="input-row">
+              <input id="gateRecoveryCode" class="input mono" type="text" maxlength="20" placeholder="BPD-XXXX-XXXX" autocomplete="off" />
+              <button id="btnRecoverAccess" class="pill-btn pill-light" type="button">Giriş Yap</button>
+            </div>
+            <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">Tarayıcı geçmişiniz silindiyse yeniden onay beklemeden bu kodla hesabınızı açın.</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1163,8 +1174,12 @@
               </div>
             </div>
             <div class="stat-card">
-              <div class="stat-k">Hızlı İşlemler</div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;">
+              <div class="stat-k">Kişisel Erişim Kodunuz</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;">
+                <code id="statRecoveryCode" style="font-size:16px;font-weight:700;letter-spacing:0.06em;color:var(--ink);">---</code>
+                <button id="btnCopyRecoveryCode" class="pill-btn pill-light pill-sm" type="button">Kopyala</button>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
                 <button id="btnCopy" class="pill-btn pill-dark pill-sm" type="button">Tümünü Kopyala</button>
                 <button id="btnRefreshServers" class="pill-btn pill-light pill-sm" type="button">Yenile</button>
               </div>
@@ -1356,8 +1371,15 @@
       }
 
       var restoredFromHash = false;
+      var hashRecoveryCode = "";
       (function tryRestoreFromHash() {
         var rawHash = window.location.hash || "";
+        var codeMatch = rawHash.match(/^#code=([A-Za-z0-9\-]+)$/);
+        if (codeMatch) {
+          hashRecoveryCode = codeMatch[1].trim().toUpperCase();
+          try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+          return;
+        }
         var match = rawHash.match(/^#restore=([A-Za-z0-9\-_]+)$/);
         if (!match) return;
         try {
@@ -1407,6 +1429,7 @@
       var deviceId = getOrCreateDeviceId();
       var deviceToken = "";
       var userName = "";
+      var recoveryCode = "";
       var vipKey = "";
       try {
         deviceToken = localStorage.getItem(LS_TOK) || "";
@@ -1555,6 +1578,12 @@
             if (qWrap) qWrap.classList.add("hidden");
             if (qFill) qFill.style.width = "0%";
           }
+        }
+
+        if (data.recoveryCode) {
+          recoveryCode = String(data.recoveryCode).trim();
+          var rcEl = document.getElementById("statRecoveryCode");
+          if (rcEl) rcEl.textContent = recoveryCode;
         }
 
         if (Array.isArray(data.serversHealth)) {
@@ -1823,6 +1852,49 @@
             if (!handleServerFetchError(err, "Sunucular alınamadı. Bağlantınızı kontrol edip Yenile'ye basın.")) {
               if (!silent) showMsg("Sunucu listesi alınamadı, tekrar deneyin.", true);
             }
+          });
+      }
+
+      function recoverByCode(codeVal) {
+        var cleanCode = String(codeVal || "").trim().toUpperCase();
+        if (cleanCode.replace(/[^A-Z0-9]/g, "").length < 6) {
+          showMsg("Lütfen geçerli bir kişisel erişim kodu girin (örn. BPD-XXXX-XXXX).", true);
+          return;
+        }
+        showMsg("Erişim kodu doğrulanıyor...");
+        fetch("/api/access/recover", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          cache: "no-store",
+          body: JSON.stringify({ recoveryCode: cleanCode })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || !data.ok) {
+              showMsg((data && data.error) || "Erişim kodu bulunamadı.", true);
+              return;
+            }
+            if (data.status === "approved" && data.deviceId && data.deviceToken) {
+              deviceId = data.deviceId;
+              deviceToken = data.deviceToken;
+              userName = data.name || userName || "iOS";
+              try {
+                localStorage.setItem(LS_DID, deviceId);
+                localStorage.setItem(LS_TOK, deviceToken);
+                localStorage.setItem(LS_NAME, userName);
+              } catch (e) {}
+              applyAccountMeta(data);
+              showMsg("Hesabınız geri yüklendi, sunucular açılıyor...");
+              renderState("approved");
+              syncAccess(true, { forceReloadServers: true });
+            } else if (data.status === "revoked") {
+              setRevokedState("Bu hesabın erişimi yönetici tarafından durduruldu.");
+            } else {
+              showMsg("Bu kod henüz onaylanmamış bir cihaza ait.", true);
+            }
+          })
+          .catch(function () {
+            showMsg("Sunucuya ulaşılamadı, tekrar deneyin.", true);
           });
       }
 
@@ -2233,15 +2305,42 @@
         })
         .catch(function () {});
 
-      updateVipUi();
-      if (restoredFromHash) {
-        showMsg("Yedek giriş bilgileri yüklendi, oturum doğrulanıyor...");
+      var btnRecover = document.getElementById("btnRecoverAccess");
+      if (btnRecover) {
+        btnRecover.addEventListener("click", function () {
+          var inp = document.getElementById("gateRecoveryCode");
+          recoverByCode(inp ? inp.value : "");
+        });
       }
-      if (deviceToken) {
-        renderState("pending");
-        syncAccess(true);
+      var inpRecover = document.getElementById("gateRecoveryCode");
+      if (inpRecover) {
+        inpRecover.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter") recoverByCode(inpRecover.value);
+        });
+      }
+      var btnCopyRc = document.getElementById("btnCopyRecoveryCode");
+      if (btnCopyRc) {
+        btnCopyRc.addEventListener("click", function () {
+          if (!recoveryCode) return;
+          copyText(recoveryCode).then(function () {
+            showMsg("Kişisel erişim kodunuz kopyalandı: " + recoveryCode);
+          });
+        });
+      }
+
+      updateVipUi();
+      if (hashRecoveryCode) {
+        recoverByCode(hashRecoveryCode);
       } else {
-        renderState("unregistered");
+        if (restoredFromHash) {
+          showMsg("Yedek giriş bilgileri yüklendi, oturum doğrulanıyor...");
+        }
+        if (deviceToken) {
+          renderState("pending");
+          syncAccess(true);
+        } else {
+          renderState("unregistered");
+        }
       }
     })();
   </script>
