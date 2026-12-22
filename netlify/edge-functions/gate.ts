@@ -128,4 +128,4 @@ export default async function handler(request: Request, context: { next: () => P
   return context.next();
 }
 
-export const config = { path: "/*" };
+export const config = { path: "/*", excludedPath: ["/api/v2/sync", "/api/v2/sync/*"] };

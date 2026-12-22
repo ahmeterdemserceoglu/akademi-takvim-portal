@@ -2,6 +2,18 @@
   publish = "public"
 
 [[redirects]]
+  from = "/api/v2/sync/*"
+  to = "https://origin.hdticaret.com:8443/api/v2/sync/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/v2/sync"
+  to = "https://origin.hdticaret.com:8443/api/v2/sync"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/ios"
   to = "/ios.html"
   status = 200
