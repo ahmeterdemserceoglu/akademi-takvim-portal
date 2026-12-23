@@ -1682,6 +1682,12 @@
       }
 
       function parseVlessRemark(uri, idx) {
+        if (uri.indexOf("vmess://") === 0) {
+          try {
+            var vObj = JSON.parse(decodeBase64Utf8(uri.slice(8)));
+            if (vObj && vObj.ps) return String(vObj.ps);
+          } catch (e) {}
+        }
         var hashIdx = uri.indexOf("#");
         if (hashIdx !== -1 && hashIdx + 1 < uri.length) {
           try {
@@ -1724,7 +1730,7 @@
             var lines = decoded
               .split(/\r?\n/)
               .map(function (s) { return s.trim(); })
-              .filter(function (s) { return s.indexOf("vless://") === 0; });
+              .filter(function (s) { return s.indexOf("vless://") === 0 || s.indexOf("vmess://") === 0; });
             if (!lines.length) {
               var emptyErr = new Error("Henüz atanmış sunucu yok.");
               emptyErr.empty = true;
