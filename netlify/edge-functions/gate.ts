@@ -74,7 +74,7 @@ export default async function handler(request: Request, context: { next: () => P
   let targetPath: string | null = null;
   if (p === "/manifest.json") {
     targetPath = "/public/updates/manifest";
-  } else if (p === "/sub" || p === "/happ" || p === "/singbox" || p === "/profiles/unlock") {
+  } else if (p === "/sub" || p === "/happ" || p === "/singbox" || p === "/profiles/unlock" || p === "/api/time") {
     targetPath = p + url.search;
   } else if (p.startsWith("/sub/")) {
     const decoded = safeDecodeURIComponent(p.slice(5));

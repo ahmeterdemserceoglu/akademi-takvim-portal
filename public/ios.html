@@ -305,6 +305,101 @@
       color: #991b1b;
     }
 
+    /* Language Selector & Clock Warning */
+    .lang-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .lang-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .clock-warn {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .clock-warn strong { color: #7f1d1d; }
+
+    .opt-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .alt-clients-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qr-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(17, 24, 39, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .qr-modal {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+    }
+
     /* Hero */
     .hero {
       padding: 64px 0 42px;
@@ -1042,12 +1137,20 @@
         </a>
 
         <nav class="nav-center" aria-label="Ana menü">
-          <a class="nav-link" href="/#platformlar">Platformlar</a>
-          <a class="nav-link" href="/#uygulamalar">Uygulama Merkezi</a>
-          <a class="nav-link active" href="/ios">iOS Kurulumu</a>
+          <a class="nav-link" href="/#platformlar" data-i18n="nav_platforms">Platformlar</a>
+          <a class="nav-link" href="/#uygulamalar" data-i18n="nav_apps">Uygulama Merkezi</a>
+          <a class="nav-link active" href="/ios" data-i18n="nav_ios">iOS Kurulumu</a>
         </nav>
 
-        <a class="pill-btn pill-dark pill-sm" href="/">İndirme Merkezi</a>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="lang-bar" id="langBar" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" data-lang="tr">TR</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="kz">KZ</button>
+            <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          </div>
+          <a class="pill-btn pill-dark pill-sm" href="/" data-i18n="nav_downloads">İndirme Merkezi</a>
+        </div>
       </header>
     </div>
   </div>
@@ -1055,11 +1158,15 @@
   <div class="hero-canvas">
     <div class="wrap">
       <div id="broadcastBanner" class="bc-banner hidden" role="status" aria-live="polite"></div>
+      <div id="clockWarnBanner" class="clock-warn hidden" role="alert">
+        <div style="font-size:18px;line-height:1;">⏰</div>
+        <div id="clockWarnText"></div>
+      </div>
 
       <section class="hero">
-        <span id="modeBadge" class="status-chip pending">Erişim Kapısı</span>
-        <h1>iOS için bpdies.</h1>
-        <p class="hero-sub">
+        <span id="modeBadge" class="status-chip pending" data-i18n="badge_gate">Erişim Kapısı</span>
+        <h1 data-i18n="hero_title">iOS için bpdies.</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
           iPhone ve iPad üzerinde Happ, Streisand veya sing-box ile tek dokunuşta güvenli bağlantı kurun.
         </p>
       </section>
@@ -1075,32 +1182,32 @@
     <section id="gateUnregistered" class="gate-section">
       <div class="wrap">
         <div class="gate-card">
-          <div class="gate-eyebrow">Erişim Doğrulama</div>
-          <h2 class="gate-title">iOS kurulumunu açın</h2>
-          <p class="gate-desc">
+          <div class="gate-eyebrow" data-i18n="gate_eyebrow">Erişim Doğrulama</div>
+          <h2 class="gate-title" data-i18n="gate_title">iOS kurulumunu açın</h2>
+          <p class="gate-desc" data-i18n="gate_desc">
             Adınızı yazarak erişim isteyin. Yönetici onayladığında istemci kurulum butonları ve sunucu listeniz otomatik açılır.
           </p>
           <div class="field">
-            <label for="gateName">Adınız / Takma Adınız</label>
+            <label for="gateName" data-i18n="gate_name_label">Adınız / Takma Adınız</label>
             <input id="gateName" class="input" type="text" maxlength="40" placeholder="Örn: Ahmet" autocomplete="name" />
           </div>
           <div class="field">
-            <label for="gateInvite">Davet Kodu (isteğe bağlı)</label>
+            <label for="gateInvite" data-i18n="gate_invite_label">Davet Kodu (isteğe bağlı)</label>
             <input id="gateInvite" class="input mono" type="text" maxlength="20" placeholder="482-910" autocomplete="off" />
           </div>
-          <button id="btnRequestAccess" class="pill-btn pill-dark pill-lg pill-full" type="button">
+          <button id="btnRequestAccess" class="pill-btn pill-dark pill-lg pill-full" type="button" data-i18n="gate_request_btn">
             Erişim İste
           </button>
           <div style="margin:22px 0 16px;border-top:1px solid var(--border);position:relative;text-align:center;">
-            <span style="position:relative;top:-10px;background:var(--surface);padding:0 12px;font-size:12px;color:var(--ink-muted);font-weight:600;">ZATEN ONAYLI MISINIZ?</span>
+            <span style="position:relative;top:-10px;background:var(--surface);padding:0 12px;font-size:12px;color:var(--ink-muted);font-weight:600;" data-i18n="gate_already">ZATEN ONAYLI MISINIZ?</span>
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label for="gateRecoveryCode">Kişisel Erişim Kodu ile Giriş</label>
+            <label for="gateRecoveryCode" data-i18n="gate_recovery_label">Kişisel Erişim Kodu ile Giriş</label>
             <div class="input-row">
               <input id="gateRecoveryCode" class="input mono" type="text" maxlength="20" placeholder="BPD-XXXX-XXXX" autocomplete="off" />
-              <button id="btnRecoverAccess" class="pill-btn pill-light" type="button">Giriş Yap</button>
+              <button id="btnRecoverAccess" class="pill-btn pill-light" type="button" data-i18n="gate_login_btn">Giriş Yap</button>
             </div>
-            <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;">Tarayıcı geçmişiniz silindiyse yeniden onay beklemeden bu kodla hesabınızı açın.</div>
+            <div style="font-size:12px;color:var(--ink-muted);margin-top:4px;" data-i18n="gate_recovery_hint">Tarayıcı geçmişiniz silindiyse yeniden onay beklemeden bu kodla hesabınızı açın.</div>
           </div>
         </div>
       </div>
@@ -1188,8 +1295,20 @@
 
           <div class="section-head">
             <div>
-              <h2 class="section-title">İstemci seçin</h2>
-              <p class="section-sub">Uygulamayı App Store'dan indirin, ardından sunucularınızı tek dokunuşla aktarın.</p>
+              <h2 class="section-title" data-i18n="choose_client">İstemci seçin</h2>
+              <p class="section-sub" data-i18n="choose_client_sub">Uygulamayı App Store'dan indirin, ardından sunucularınızı tek dokunuşla aktarın.</p>
+            </div>
+          </div>
+
+          <div class="opt-row">
+            <label class="switch-label">
+              <input type="checkbox" id="chkAdblock" style="width:16px;height:16px;accent-color:#111827;" />
+              <span data-i18n="adblock_toggle">Reklam Engelleme (AdBlock) kurallarını abonelikte etkinleştir</span>
+            </label>
+            <div class="alt-clients-row" style="margin-top:0;">
+              <button id="btnShadowrocket" class="pill-btn pill-light pill-sm" type="button">Shadowrocket</button>
+              <button id="btnV2Box" class="pill-btn pill-light pill-sm" type="button">V2Box</button>
+              <button id="btnShowQr" class="pill-btn pill-soft pill-sm" type="button" data-i18n="qr_btn">Abonelik QR</button>
             </div>
           </div>
 
@@ -1320,6 +1439,18 @@
       </section>
     </div>
   </main>
+
+  <div id="qrModalBackdrop" class="qr-modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="qr-modal">
+      <h3 style="margin:0 0 8px;font-size:18px;" data-i18n="qr_title">Abonelik Bağlantısı</h3>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--ink-soft);" data-i18n="qr_desc">Happ, Shadowrocket veya V2Box içinden bu abonelik bağlantısını içe aktarabilirsiniz.</p>
+      <div id="qrUrlBox" style="padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-family:monospace;font-size:11.5px;word-break:break-all;margin-bottom:14px;text-align:left;"></div>
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button id="btnQrCopy" class="pill-btn pill-dark pill-sm" type="button" data-i18n="copy_btn">Kopyala</button>
+        <button id="btnQrClose" class="pill-btn pill-light pill-sm" type="button" data-i18n="close_btn">Kapat</button>
+      </div>
+    </div>
+  </div>
 
   <div class="wrap">
     <footer class="footer">
@@ -2007,7 +2138,160 @@
 
       function getHomeHappSubUrl() {
         var url = window.location.origin + "/happ/" + encodeURIComponent(deviceToken);
-        return vipKey ? url + "?key=" + encodeURIComponent(vipKey) : url;
+        var params = [];
+        if (vipKey) params.push("key=" + encodeURIComponent(vipKey));
+        var adEl = document.getElementById("chkAdblock");
+        if (adEl && adEl.checked) params.push("adblock=1");
+        return params.length ? (url + "?" + params.join("&")) : url;
+      }
+
+      // --- #98 Multi-language i18n (TR / EN / KZ / RU) + #56 Live UTC Clock Check ---
+      var I18N = {
+        tr: {
+          nav_platforms: "Platformlar", nav_apps: "Uygulama Merkezi", nav_ios: "iOS Kurulumu", nav_downloads: "İndirme Merkezi",
+          badge_gate: "Erişim Kapısı", hero_title: "iOS için bpdies.", hero_sub: "iPhone ve iPad üzerinde Happ, Streisand, Shadowrocket, V2Box veya sing-box ile tek dokunuşta güvenli bağlantı kurun.",
+          gate_eyebrow: "Erişim Doğrulama", gate_title: "iOS kurulumunu açın", gate_desc: "Adınızı yazarak erişim isteyin. Yönetici onayladığında istemci kurulum butonları ve sunucu listeniz otomatik açılır.",
+          gate_name_label: "Adınız / Takma Adınız", gate_invite_label: "Davet Kodu (isteğe bağlı)", gate_request_btn: "Erişim İste",
+          gate_already: "ZATEN ONAYLI MISINIZ?", gate_recovery_label: "Kişisel Erişim Kodu ile Giriş", gate_login_btn: "Giriş Yap",
+          gate_recovery_hint: "Tarayıcı geçmişiniz silindiyse yeniden onay beklemeden bu kodla hesabınızı açın.",
+          choose_client: "İstemci seçin", choose_client_sub: "Uygulamayı App Store'dan indirin, ardından sunucularınızı tek dokunuşla aktarın.",
+          adblock_toggle: "Reklam Engelleme (AdBlock) kurallarını abonelikte etkinleştir",
+          qr_btn: "Abonelik Linki", qr_title: "Abonelik Bağlantısı", qr_desc: "Happ, Shadowrocket veya V2Box içinden bu abonelik bağlantısını içe aktarabilirsiniz.",
+          copy_btn: "Kopyala", close_btn: "Kapat",
+          clock_warn: "<strong>Cihaz saatiniz sunucu saatinden {sec} sn farklı!</strong> VMess/VLESS bağlantılarının çalışması için <strong>Ayarlar → Genel → Tarih ve Saat → Otomatik Ayarla</strong> seçeneğini açın."
+        },
+        en: {
+          nav_platforms: "Platforms", nav_apps: "App Center", nav_ios: "iOS Setup", nav_downloads: "Download Center",
+          badge_gate: "Access Gate", hero_title: "bpdies for iOS.", hero_sub: "Connect securely in one tap on iPhone & iPad using Happ, Streisand, Shadowrocket, V2Box, or sing-box.",
+          gate_eyebrow: "Access Verification", gate_title: "Unlock iOS setup", gate_desc: "Enter your name to request access. Once approved, client buttons and servers unlock automatically.",
+          gate_name_label: "Your Name / Nickname", gate_invite_label: "Invite Code (optional)", gate_request_btn: "Request Access",
+          gate_already: "ALREADY APPROVED?", gate_recovery_label: "Sign in with Personal Access Code", gate_login_btn: "Sign In",
+          gate_recovery_hint: "If browser history was cleared, restore your access instantly with this code.",
+          choose_client: "Choose a client", choose_client_sub: "Install from App Store, then import all your servers in one tap.",
+          adblock_toggle: "Enable AdBlock rules in subscription",
+          qr_btn: "Sub Link", qr_title: "Subscription URL", qr_desc: "Import this subscription link into Happ, Shadowrocket, or V2Box.",
+          copy_btn: "Copy", close_btn: "Close",
+          clock_warn: "<strong>Your device clock is off by {sec}s!</strong> VMess/VLESS requires accurate UTC time. Enable <strong>Settings → General → Date & Time → Set Automatically</strong>."
+        },
+        kz: {
+          nav_platforms: "Платформалар", nav_apps: "Қолданба орталығы", nav_ios: "iOS орнату", nav_downloads: "Жүктеу орталығы",
+          badge_gate: "Қолжетімділік", hero_title: "iOS үшін bpdies.", hero_sub: "iPhone және iPad құрылғыларында Happ, Streisand, Shadowrocket, V2Box немесе sing-box арқылы бір рет басу арқылы қосылыңыз.",
+          gate_eyebrow: "Рұқсатты тексеру", gate_title: "iOS орнатуды ашыңыз", gate_desc: "Атыңызды жазып рұқсат сұраңыз. Әкімші растағаннан кейін серверлер тізімі автоматты түрде ашылады.",
+          gate_name_label: "Атыңыз / Лақап атыңыз", gate_invite_label: "Шақыру коды (міндетті емес)", gate_request_btn: "Рұқсат сұрау",
+          gate_already: "БҰРЫН РАСТАЛҒАН БА?", gate_recovery_label: "Жеке қолжетімділік кодымен кіру", gate_login_btn: "Кіру",
+          gate_recovery_hint: "Браузер тарихы өшірілсе, осы кодпен қайта растау күтпей кіріңіз.",
+          choose_client: "Қолданбаны таңдаңыз", choose_client_sub: "App Store-дан жүктеп алып, серверлерді бір басу арқылы қосыңыз.",
+          adblock_toggle: "Жазылымда жарнаманы бұғаттауды (AdBlock) қосу",
+          qr_btn: "Жазылым сілтемесі", qr_title: "Жазылым сілтемесі", qr_desc: "Бұл сілтемені Happ, Shadowrocket немесе V2Box ішіне импорттаңыз.",
+          copy_btn: "Көшіру", close_btn: "Жабу",
+          clock_warn: "<strong>Құрылғы уақыты серверден {sec} сек ауытқыған!</strong> VPN жұмыс істеуі үшін <strong>Баптаулар → Негізгі → Күн мен уақыт → Автоматты түрде</strong> қосыңыз."
+        },
+        ru: {
+          nav_platforms: "Платформы", nav_apps: "Центр приложений", nav_ios: "Настройка iOS", nav_downloads: "Центр загрузок",
+          badge_gate: "Доступ", hero_title: "bpdies для iOS.", hero_sub: "Подключайтесь в одно касание на iPhone и iPad через Happ, Streisand, Shadowrocket, V2Box или sing-box.",
+          gate_eyebrow: "Проверка доступа", gate_title: "Откройте настройку iOS", gate_desc: "Введите имя, чтобы запросить доступ. После одобрения кнопки настройки и серверы откроются автоматически.",
+          gate_name_label: "Ваше имя / Ник", gate_invite_label: "Код приглашения (необязательно)", gate_request_btn: "Запросить доступ",
+          gate_already: "УЖЕ ОДОБРЕНЫ?", gate_recovery_label: "Вход по персональному коду доступа", gate_login_btn: "Войти",
+          gate_recovery_hint: "Если история браузера очищена, восстановите доступ мгновенно этим кодом.",
+          choose_client: "Выберите клиент", choose_client_sub: "Установите из App Store и импортируйте серверы в одно касание.",
+          adblock_toggle: "Включить блокировку рекламы (AdBlock) в подписке",
+          qr_btn: "Ссылка подписки", qr_title: "Ссылка подписки", qr_desc: "Импортируйте эту ссылку в Happ, Shadowrocket или V2Box.",
+          copy_btn: "Копировать", close_btn: "Закрыть",
+          clock_warn: "<strong>Время устройства отличается от сервера на {sec} сек!</strong> Для работы VPN включите <strong>Настройки → Основные → Дата и время → Автоматически</strong>."
+        }
+      };
+
+      var currentLang = "tr";
+      try {
+        var savedLang = localStorage.getItem("bpdies_lang");
+        if (savedLang && I18N[savedLang]) {
+          currentLang = savedLang;
+        } else {
+          var navL = (navigator.language || "tr").slice(0, 2).toLowerCase();
+          if (navL === "kk" || navL === "kz") currentLang = "kz";
+          else if (navL === "ru") currentLang = "ru";
+          else if (navL === "en") currentLang = "en";
+        }
+      } catch (e) {}
+
+      var lastClockSkewSec = 0;
+      function applyLang(lang) {
+        if (!I18N[lang]) lang = "tr";
+        currentLang = lang;
+        try { localStorage.setItem("bpdies_lang", lang); } catch (e) {}
+        document.documentElement.lang = lang === "kz" ? "kk" : lang;
+        var dict = I18N[lang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var k = el.getAttribute("data-i18n");
+          if (dict[k]) el.textContent = dict[k];
+        });
+        document.querySelectorAll(".lang-btn").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+        });
+        if (lastClockSkewSec > 60) {
+          var cw = document.getElementById("clockWarnText");
+          if (cw) cw.innerHTML = dict.clock_warn.replace("{sec}", String(lastClockSkewSec));
+        }
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () { applyLang(btn.getAttribute("data-lang")); });
+      });
+      applyLang(currentLang);
+
+      // #56 Live UTC Clock Skew Verification against /api/time
+      fetch("/api/time", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.serverTimeMs) return;
+          var diffSec = Math.round(Math.abs(Date.now() - Number(d.serverTimeMs)) / 1000);
+          lastClockSkewSec = diffSec;
+          if (diffSec > 60) {
+            var banner = document.getElementById("clockWarnBanner");
+            var txt = document.getElementById("clockWarnText");
+            if (banner && txt) {
+              txt.innerHTML = (I18N[currentLang] || I18N.tr).clock_warn.replace("{sec}", String(diffSec));
+              banner.classList.remove("hidden");
+            }
+          }
+        })
+        .catch(function () {});
+
+      // #57 Shadowrocket, V2Box, and Subscription URL Modal
+      var btnShadow = document.getElementById("btnShadowrocket");
+      if (btnShadow) {
+        btnShadow.addEventListener("click", function () {
+          var subUrl = window.location.origin + "/sub/" + encodeURIComponent(deviceToken) + (vipKey ? ("?key=" + encodeURIComponent(vipKey)) : "");
+          copyText(subUrl).then(function () {
+            showMsg("Shadowrocket...");
+            window.location.href = "shadowrocket://add/sub://" + encodeBase64UrlUtf8(subUrl);
+          });
+        });
+      }
+      var btnV2Box = document.getElementById("btnV2Box");
+      if (btnV2Box) {
+        btnV2Box.addEventListener("click", function () {
+          var subUrl = window.location.origin + "/sub/" + encodeURIComponent(deviceToken) + (vipKey ? ("?key=" + encodeURIComponent(vipKey)) : "");
+          copyText(subUrl).then(function () {
+            showMsg("V2Box...");
+            window.location.href = "v2box://install-sub?url=" + encodeURIComponent(subUrl) + "&name=bpdies";
+          });
+        });
+      }
+      var btnShowQr = document.getElementById("btnShowQr");
+      var qrBackdrop = document.getElementById("qrModalBackdrop");
+      if (btnShowQr && qrBackdrop) {
+        btnShowQr.addEventListener("click", function () {
+          var urlBox = document.getElementById("qrUrlBox");
+          if (urlBox) urlBox.textContent = getHomeHappSubUrl();
+          qrBackdrop.classList.remove("hidden");
+        });
+        var btnQrClose = document.getElementById("btnQrClose");
+        if (btnQrClose) btnQrClose.addEventListener("click", function () { qrBackdrop.classList.add("hidden"); });
+        var btnQrCopy = document.getElementById("btnQrCopy");
+        if (btnQrCopy) btnQrCopy.addEventListener("click", function () {
+          copyText(getHomeHappSubUrl()).then(function () { showMsg("OK!"); });
+        });
       }
 
       function buildRestoreUrl() {
